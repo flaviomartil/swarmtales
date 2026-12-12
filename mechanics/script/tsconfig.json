@@ -1,0 +1,46 @@
+{
+	"extends": "../../tsconfig.base.json",
+	"compilerOptions": {
+		"composite": true,
+		"rootDir": ".",
+		"outDir": "dist-types",
+		"emitDeclarationOnly": true,
+		"tsBuildInfoFile": "dist-types/.tsbuildinfo"
+	},
+	"include": [
+		"src",
+		"test"
+	],
+	"references": [
+		{
+			"path": "../../packages/contracts"
+		},
+		{
+			"path": "../../packages/sdk"
+		},
+		{
+			"path": "../cast"
+		},
+		{
+			"path": "../channels"
+		},
+		{
+			"path": "../exile"
+		},
+		{
+			"path": "../petitions"
+		},
+		{
+			"path": "../progression"
+		},
+		{
+			"path": "../ledger"
+		},
+		{
+			"path": "../puzzles"
+		},
+		{
+			"path": "../../packages/testkit"
+		}
+	]
+}

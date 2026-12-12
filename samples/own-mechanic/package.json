@@ -1,0 +1,29 @@
+{
+	"name": "@swarmtales/sample-own-mechanic",
+	"version": "0.0.0",
+	"private": true,
+	"description": "Sample: sample 5, a mechanic of your own, with its tutorial",
+	"type": "module",
+	"license": "LicenseRef-SUL-1.0",
+	"sideEffects": false,
+	"swarmtales": {
+		"layer": "L6",
+		"kind": "mechanic",
+		"class": "game",
+		"mechanics": [
+			"marks",
+			"tribunal"
+		]
+	},
+	"dependencies": {
+		"@swarmtales/sdk": "workspace:*",
+		"@swarmtales/contracts": "workspace:*",
+		"@swarmtales/mechanic-decisions": "workspace:*",
+		"@swarmtales/mechanic-exile": "workspace:*",
+		"typebox": "1.3.27"
+	},
+	"devDependencies": {
+		"@swarmtales/testkit": "workspace:*",
+		"@swarmtales/cli": "workspace:*"
+	}
+}

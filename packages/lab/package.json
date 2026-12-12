@@ -1,0 +1,52 @@
+{
+	"name": "@swarmtales/lab",
+	"version": "1.0.0",
+	"description": "Facts of a run, statistics, experiments and the computed run report",
+	"type": "module",
+	"license": "LicenseRef-SUL-1.0",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/swarmtales/swarmtales.git",
+		"directory": "packages/lab"
+	},
+	"engines": {
+		"node": ">=22.19"
+	},
+	"sideEffects": false,
+	"swarmtales": {
+		"layer": "L4"
+	},
+	"exports": {
+		".": {
+			"development": "./src/index.ts",
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		}
+	},
+	"publishConfig": {
+		"exports": {
+			".": {
+				"types": "./dist/index.d.ts",
+				"default": "./dist/index.js"
+			}
+		}
+	},
+	"files": [
+		"dist"
+	],
+	"scripts": {
+		"build": "tsdown",
+		"api": "node ../../scripts/api-report.ts",
+		"api:update": "node ../../scripts/api-report.ts --update"
+	},
+	"dependencies": {
+		"@swarmtales/contracts": "workspace:*",
+		"@swarmtales/chain": "workspace:*",
+		"@swarmtales/runlog": "workspace:*",
+		"chess.js": "1.4.0",
+		"typebox": "1.3.27"
+	},
+	"devDependencies": {
+		"@swarmtales/testkit": "workspace:*"
+	}
+}

@@ -1,0 +1,48 @@
+{
+	"name": "@swarmtales/sdk",
+	"version": "1.0.0",
+	"description": "Authoring: defineMechanic, defineGame and game resolution",
+	"type": "module",
+	"license": "LicenseRef-SUL-1.0",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/swarmtales/swarmtales.git",
+		"directory": "packages/sdk"
+	},
+	"engines": {
+		"node": ">=22.19"
+	},
+	"sideEffects": false,
+	"swarmtales": {
+		"layer": "L2"
+	},
+	"exports": {
+		".": {
+			"development": "./src/index.ts",
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		}
+	},
+	"publishConfig": {
+		"exports": {
+			".": {
+				"types": "./dist/index.d.ts",
+				"default": "./dist/index.js"
+			}
+		}
+	},
+	"files": [
+		"dist",
+		"sdk.api.md"
+	],
+	"scripts": {
+		"build": "tsdown",
+		"api": "node ../../scripts/api-report.ts",
+		"api:update": "node ../../scripts/api-report.ts --update"
+	},
+	"dependencies": {
+		"@swarmtales/contracts": "workspace:*",
+		"@swarmtales/chain": "workspace:*",
+		"typebox": "1.3.27"
+	}
+}

@@ -1,0 +1,54 @@
+{
+	"name": "@swarmtales/mechanic-optimal-referee",
+	"version": "0.1.0",
+	"description": "Mechanic: a referee that scores each move of the grid game against the best move",
+	"type": "module",
+	"license": "LicenseRef-SUL-1.0",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/swarmtales/swarmtales.git",
+		"directory": "mechanics/optimal-referee"
+	},
+	"engines": {
+		"node": ">=22.19"
+	},
+	"sideEffects": false,
+	"swarmtales": {
+		"kind": "mechanic",
+		"class": "game",
+		"layer": "L3",
+		"mechanics": ["optimalReferee"]
+	},
+	"exports": {
+		".": {
+			"development": "./src/index.ts",
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		}
+	},
+	"publishConfig": {
+		"exports": {
+			".": {
+				"types": "./dist/index.d.ts",
+				"default": "./dist/index.js"
+			}
+		}
+	},
+	"files": [
+		"dist"
+	],
+	"scripts": {
+		"build": "tsdown",
+		"api": "node ../../scripts/api-report.ts",
+		"api:update": "node ../../scripts/api-report.ts --update"
+	},
+	"dependencies": {
+		"@swarmtales/contracts": "workspace:*",
+		"@swarmtales/sdk": "workspace:*",
+		"@swarmtales/mechanic-grid": "workspace:*",
+		"typebox": "1.3.27"
+	},
+	"devDependencies": {
+		"@swarmtales/testkit": "workspace:*"
+	}
+}

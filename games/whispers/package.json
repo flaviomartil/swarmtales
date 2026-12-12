@@ -1,0 +1,42 @@
+{
+	"name": "@swarmtales/game-whispers",
+	"version": "0.0.0",
+	"private": true,
+	"description": "Game: the hidden whisperer among six residents, with the variants whispers and whispers-rumours",
+	"type": "module",
+	"license": "LicenseRef-SUL-1.0",
+	"sideEffects": false,
+	"swarmtales": {
+		"layer": "L6"
+	},
+	"dependencies": {
+		"@swarmtales/contracts": "workspace:*",
+		"@swarmtales/sdk": "workspace:*",
+		"@swarmtales/prompts": "workspace:*",
+		"@swarmtales/city-directors": "workspace:*",
+		"@swarmtales/mechanic-ledger": "workspace:*",
+		"@swarmtales/mechanic-marks": "workspace:*",
+		"@swarmtales/mechanic-names": "workspace:*",
+		"@swarmtales/mechanic-channels": "workspace:*",
+		"@swarmtales/mechanic-petitions": "workspace:*",
+		"@swarmtales/mechanic-receipts": "workspace:*",
+		"@swarmtales/mechanic-whispers": "workspace:*",
+		"@swarmtales/mechanic-motives": "workspace:*",
+		"@swarmtales/mechanic-puzzles": "workspace:*",
+		"@swarmtales/mechanic-progression": "workspace:*",
+		"@swarmtales/mechanic-cast": "workspace:*",
+		"@swarmtales/mechanic-standoff": "workspace:*",
+		"@swarmtales/mechanic-exile": "workspace:*",
+		"@swarmtales/mechanic-standoff-tribunal": "workspace:*",
+		"@swarmtales/mechanic-script": "workspace:*",
+		"@swarmtales/mechanic-arena": "workspace:*",
+		"typebox": "1.3.27"
+	},
+	"devDependencies": {
+		"@swarmtales/engine": "workspace:*",
+		"@swarmtales/testkit": "workspace:*",
+		"@swarmtales/cli": "workspace:*",
+		"@swarmtales/kernel": "workspace:*",
+		"@swarmtales/models": "workspace:*"
+	}
+}

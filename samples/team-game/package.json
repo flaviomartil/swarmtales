@@ -1,0 +1,23 @@
+{
+	"name": "@swarmtales/sample-team-game",
+	"version": "0.0.0",
+	"private": true,
+	"description": "Sample 2: combine mechanics. Team tic-tac-toe with a team channel and a vote before each move, as a game file and as YAML",
+	"type": "module",
+	"license": "LicenseRef-SUL-1.0",
+	"sideEffects": false,
+	"swarmtales": {
+		"layer": "L6"
+	},
+	"dependencies": {
+		"swarmtales": "workspace:*",
+		"@swarmtales/mechanic-grid": "workspace:*",
+		"@swarmtales/mechanic-consensus": "workspace:*",
+		"@swarmtales/mechanic-team-channel": "workspace:*",
+		"typebox": "1.3.27"
+	},
+	"devDependencies": {
+		"@swarmtales/testkit": "workspace:*",
+		"@swarmtales/cli": "workspace:*"
+	}
+}

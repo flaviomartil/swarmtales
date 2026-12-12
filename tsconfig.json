@@ -1,0 +1,262 @@
+{
+	"extends": "./tsconfig.base.json",
+	"compilerOptions": {
+		"noEmit": true
+	},
+	"include": [
+		"scripts",
+		"games/*.ts",
+		"*.ts"
+	],
+	"references": [
+		{
+			"path": "apps/cli"
+		},
+		{
+			"path": "apps/viewer-web"
+		},
+		{
+			"path": "games/blind-bid"
+		},
+		{
+			"path": "games/chess"
+		},
+		{
+			"path": "games/city"
+		},
+		{
+			"path": "games/city-slice"
+		},
+		{
+			"path": "games/convoy"
+		},
+		{
+			"path": "games/econ-lab"
+		},
+		{
+			"path": "games/ember-tricks"
+		},
+		{
+			"path": "games/harbor-lights"
+		},
+		{
+			"path": "games/hello"
+		},
+		{
+			"path": "games/holdem"
+		},
+		{
+			"path": "games/lanterns"
+		},
+		{
+			"path": "games/liars-dice"
+		},
+		{
+			"path": "games/morris"
+		},
+		{
+			"path": "games/quarry"
+		},
+		{
+			"path": "games/salt-market"
+		},
+		{
+			"path": "games/tictactoe"
+		},
+		{
+			"path": "games/whispers"
+		},
+		{
+			"path": "mechanics/arena"
+		},
+		{
+			"path": "mechanics/card-table"
+		},
+		{
+			"path": "mechanics/cast"
+		},
+		{
+			"path": "mechanics/channels"
+		},
+		{
+			"path": "mechanics/chess"
+		},
+		{
+			"path": "mechanics/city-directors"
+		},
+		{
+			"path": "mechanics/lanterns"
+		},
+		{
+			"path": "mechanics/consensus"
+		},
+		{
+			"path": "mechanics/contracts"
+		},
+		{
+			"path": "mechanics/convoy"
+		},
+		{
+			"path": "mechanics/court"
+		},
+		{
+			"path": "mechanics/decisions"
+		},
+		{
+			"path": "mechanics/quarry"
+		},
+		{
+			"path": "mechanics/econ-lab"
+		},
+		{
+			"path": "mechanics/exile"
+		},
+		{
+			"path": "mechanics/goals"
+		},
+		{
+			"path": "mechanics/grid"
+		},
+		{
+			"path": "mechanics/harbor-lights"
+		},
+		{
+			"path": "mechanics/holdem"
+		},
+		{
+			"path": "mechanics/human-hand"
+		},
+		{
+			"path": "mechanics/ledger"
+		},
+		{
+			"path": "mechanics/liars-dice"
+		},
+		{
+			"path": "mechanics/marks"
+		},
+		{
+			"path": "mechanics/morris"
+		},
+		{
+			"path": "mechanics/morris-referee"
+		},
+		{
+			"path": "mechanics/motives"
+		},
+		{
+			"path": "mechanics/names"
+		},
+		{
+			"path": "mechanics/optimal-referee"
+		},
+		{
+			"path": "mechanics/petitions"
+		},
+		{
+			"path": "mechanics/progression"
+		},
+		{
+			"path": "mechanics/progression/test"
+		},
+		{
+			"path": "mechanics/puzzles"
+		},
+		{
+			"path": "mechanics/receipts"
+		},
+		{
+			"path": "mechanics/salt-market"
+		},
+		{
+			"path": "mechanics/script"
+		},
+		{
+			"path": "mechanics/seal"
+		},
+		{
+			"path": "mechanics/blind-bid"
+		},
+		{
+			"path": "mechanics/standoff"
+		},
+		{
+			"path": "mechanics/standoff/test"
+		},
+		{
+			"path": "mechanics/standoff-tribunal"
+		},
+		{
+			"path": "mechanics/strategy-brain"
+		},
+		{
+			"path": "mechanics/team-channel"
+		},
+		{
+			"path": "mechanics/tribunal"
+		},
+		{
+			"path": "mechanics/ember-tricks"
+		},
+		{
+			"path": "mechanics/whispers"
+		},
+		{
+			"path": "packages/chain"
+		},
+		{
+			"path": "packages/contracts"
+		},
+		{
+			"path": "packages/engine"
+		},
+		{
+			"path": "packages/kernel"
+		},
+		{
+			"path": "packages/lab"
+		},
+		{
+			"path": "packages/models"
+		},
+		{
+			"path": "packages/prompts"
+		},
+		{
+			"path": "packages/runlog"
+		},
+		{
+			"path": "packages/sdk"
+		},
+		{
+			"path": "packages/swarmtales"
+		},
+		{
+			"path": "packages/testkit"
+		},
+		{
+			"path": "packages/viewer-core"
+		},
+		{
+			"path": "packages/viewer-ui"
+		},
+		{
+			"path": "samples/own-director"
+		},
+		{
+			"path": "samples/own-mechanic"
+		},
+		{
+			"path": "samples/own-scheduler"
+		},
+		{
+			"path": "samples/roles"
+		},
+		{
+			"path": "samples/shipped-director"
+		},
+		{
+			"path": "samples/team-game"
+		}
+	]
+}

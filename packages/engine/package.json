@@ -1,0 +1,50 @@
+{
+	"name": "@swarmtales/engine",
+	"version": "1.0.0",
+	"description": "The turn scheduler and the run manifest builder",
+	"type": "module",
+	"license": "LicenseRef-SUL-1.0",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/swarmtales/swarmtales.git",
+		"directory": "packages/engine"
+	},
+	"engines": {
+		"node": ">=22.19"
+	},
+	"sideEffects": false,
+	"swarmtales": {
+		"layer": "L4"
+	},
+	"exports": {
+		".": {
+			"development": "./src/index.ts",
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		}
+	},
+	"publishConfig": {
+		"exports": {
+			".": {
+				"types": "./dist/index.d.ts",
+				"default": "./dist/index.js"
+			}
+		}
+	},
+	"files": [
+		"dist",
+		"engine.api.md"
+	],
+	"scripts": {
+		"build": "tsdown",
+		"api": "node ../../scripts/api-report.ts",
+		"api:update": "node ../../scripts/api-report.ts --update"
+	},
+	"dependencies": {
+		"@swarmtales/kernel": "workspace:*",
+		"@swarmtales/sdk": "workspace:*",
+		"@swarmtales/contracts": "workspace:*",
+		"@swarmtales/chain": "workspace:*",
+		"typebox": "1.3.27"
+	}
+}

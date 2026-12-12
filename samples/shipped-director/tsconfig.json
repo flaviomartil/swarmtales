@@ -1,0 +1,50 @@
+{
+	"extends": "../../tsconfig.base.json",
+	"compilerOptions": {
+		"composite": true,
+		"rootDir": ".",
+		"outDir": "dist-types",
+		"emitDeclarationOnly": true,
+		"tsBuildInfoFile": "dist-types/.tsbuildinfo"
+	},
+	"include": [
+		"src",
+		"test",
+		"*.ts"
+	],
+	"references": [
+		{
+			"path": "../../packages/swarmtales"
+		},
+		{
+			"path": "../../mechanics/grid"
+		},
+		{
+			"path": "../../mechanics/consensus"
+		},
+		{
+			"path": "../../mechanics/team-channel"
+		},
+		{
+			"path": "../../mechanics/channels"
+		},
+		{
+			"path": "../../mechanics/city-directors"
+		},
+		{
+			"path": "../../mechanics/arena"
+		},
+		{
+			"path": "../../packages/contracts"
+		},
+		{
+			"path": "../../packages/engine"
+		},
+		{
+			"path": "../../packages/testkit"
+		},
+		{
+			"path": "../../apps/cli"
+		}
+	]
+}
