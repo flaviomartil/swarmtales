@@ -1,0 +1,24 @@
+# Run data of Swarm Tales
+
+The data branch `data/runs` (decision A15): every recorded live run of this repository, laid out as
+`<game>/<series>/<run>/`. Each run folder holds its signed log (`events.jsonl`, `events.chain.jsonl`, `run.pub`), the
+`manifest.json`, `game.json` and `texts.json` it was played with, its `REPORT.md` (facts computed from the log) and
+a `README.md` with its loopholes, problems and solutions. The index of each game is `games/<name>/RUNS.md` on
+`develop`. The public viewer (https://swarmtales.github.io/swarmtales/) packs every run of this branch.
+
+## The viewer showcase (issue #2, plan `docs/RERUN-PLAN-VIEWER.md`), 2026-12-13, Haiku
+
+| Run | Result | Cost (USD) |
+|---|---|---:|
+| `hello/viewer/hello-game-001` | tick limit (12), tally 0, 0, 0 (P445) | 0.0018 |
+| `tictactoe/viewer/tictactoe-001` | three draws, the same nine moves each game | 0.0708 |
+| `econ-lab/viewer/econ-lab-001` | brain, seed 41; dilemma cooperation 0.2 | 0.0230 |
+| `econ-lab/viewer/econ-lab-002` | brain, seed 42; the dilemma table falls to B from round 3 | 0.0197 |
+| `holdem/viewer/holdem-001` | A02 +44, A04 +39, A01 -21, A03 -62 | 0.1048 |
+| `liars-dice/viewer/liars-dice-001` | A03 7, A04 5, A01 4, A02 2 | 0.0858 |
+| `chess/viewer/chess-001` | 0-1, Qg2# in 29 moves | 0.0541 |
+| `whispers/viewer/whispers-001` | tick limit (45), 4 doors; the whisperer Crane spreads made-up rumours | 0.2930 |
+| `city/viewer-base/city-001` | Act I froze, cap reached after 55 ticks | 0.1986 |
+| `city/viewer-base/city-002` | Act I froze, cap reached after 75 ticks | 0.1990 |
+
+1.0506 USD in all (ledger `games/viewer-ledger.jsonl` on `develop`).
