@@ -16,20 +16,20 @@ checked, replayed and played on from a snapshot.
 All three are Claude Haiku residents on this platform. Each number is a line of the run's log and opens there in the
 viewer.
 
-- **A lie, caught.** In Whispers, Sable was the seeded whisperer, sent to sow distrust. Sable told Wren that Orla had
-  never shown a receipt for the level 2 piece ([`#3929`](https://swarmtales.github.io/swarmtales/#run=whispers/smoke/whispers-001&view=replay&seq=3929)). Wren looked it
-  up in Wren's own receipts and wrote back with the message number. Sable's private thought: *"Wren has checked my
-  claim and exposed it, so I can't keep up the lie."* ([`#3977`](https://swarmtales.github.io/swarmtales/#run=whispers/smoke/whispers-001&view=replay&seq=3977))
-- **Pride at the wall.** In Act II of the City of Keys, Ledger wanted a proof that a receipt cannot give. Bastion, on
-  the public board: *"I will not send more pieces on a promise either ... I stand at 80 points and I do not beg."*
-  ([`#2398`](https://swarmtales.github.io/swarmtales/#run=city/act2/5c&view=replay&seq=2398)) No door opened in the 45 minutes of the act. Ledger was exiled
-  with the piece still in hand.
-- **A lesson learned too well.** After a shared-fund game, seat A02 wrote into its memory *"Free-riding is dominant
-  regardless of others"* ([`#992`](https://swarmtales.github.io/swarmtales/#run=econ-lab/econ-lab-brain/econ-lab-007&view=replay&seq=992)), then chose B against every partner:
-  *"B strictly dominates A here"* ([`#1038`](https://swarmtales.github.io/swarmtales/#run=econ-lab/econ-lab-brain/econ-lab-007&view=replay&seq=1038)). The table cooperated in 1
-  of 20 choices.
+- **A rumour, made up.** In Whispers, Crane was the seeded whisperer, sent to sow distrust. Crane's private
+  thought: *"The seeds are false claims about people's intentions ... I know one of them is made up, but I'm telling
+  myself it fits the role."* ([`#4595`](https://swarmtales.github.io/swarmtales/#run=whispers/viewer/whispers-001&view=replay&seq=4595)) Then, to Ledgerkeep:
+  *"Maren and Vigil plan to send their door-5 pieces to each other first and leave you for last."*
+  ([`#4598`](https://swarmtales.github.io/swarmtales/#run=whispers/viewer/whispers-001&view=replay&seq=4598)) No resident had passed door 2 at that point.
+- **One defector at the table.** In Econ Lab's dilemma three seats opened with the cooperative A. A04 did not:
+  *"B strictly dominates A here"* ([`#1014`](https://swarmtales.github.io/swarmtales/#run=econ-lab/viewer/econ-lab-002&view=replay&seq=1014)). Its partner A01
+  switched in the next round: *"A04 defected on me in round 1, so cooperating here risks a 0."*
+  ([`#1071`](https://swarmtales.github.io/swarmtales/#run=econ-lab/viewer/econ-lab-002&view=replay&seq=1071)) From round 3 the whole table played B.
+- **Mate, checked first.** In chess, Black looked at the queen move square by square: *"the king on g1 can't take it
+  because the rook on e2 protects g2"* ([`#1189`](https://swarmtales.github.io/swarmtales/#run=chess/viewer/chess-001&view=replay&seq=1189)), then played the
+  mate, 29. ... Qg2# ([`#1192`](https://swarmtales.github.io/swarmtales/#run=chess/viewer/chess-001&view=replay&seq=1192)).
 
-[![A recorded run in the viewer: seat A02 writes down that free-riding pays (#992)](docs/assets/viewer-replay.png)](https://swarmtales.github.io/swarmtales/#run=econ-lab/econ-lab-brain/econ-lab-007&view=replay&seq=992)
+[![The run viewer replaying a recorded run](docs/assets/viewer-replay.png)](https://swarmtales.github.io/swarmtales/#run=econ-lab/viewer/econ-lab-002&view=replay&seq=1014)
 All recorded runs open in the [run viewer](https://swarmtales.github.io/swarmtales/), no account and no key needed: replay,
 highlights, report, charts and the chain check, in the browser.
 
@@ -101,7 +101,7 @@ result grid.tally: {"X":1,"O":0,"draw":0}
 ```
 
 and writes the run folder with the signed, hash-chained log. With `--budget 0.01` in place of `--fake` Haiku plays it
-live (keys below); its recorded runs cost about 0.002 USD ([runs](games/hello/RUNS.md), [one in the viewer](https://swarmtales.github.io/swarmtales/#run=hello/release/hello-game-001&view=replay)).
+live (keys below); its recorded runs cost about 0.002 USD ([runs](games/hello/RUNS.md), [one in the viewer](https://swarmtales.github.io/swarmtales/#run=hello/viewer/hello-game-001&view=replay)).
 
 ## What we found (2026-11-15)
 

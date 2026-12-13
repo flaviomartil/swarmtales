@@ -7,3 +7,4 @@ here; the write-up of the M4 count is [`docs/M4-GATE.md`](../../docs/M4-GATE.md)
 | Series | Path on `data/runs` | Data commit | Code commit | Runtime | n | Estimate | Cost (USD) |
 |---|---|---|---|---:|---|---|---:|
 | `chess-requests`: the arm `fresh-compact` (four games, at most 80 half-moves each, fresh context, compact board), seeds 41, 43, 47, 53 | `chess/chess-requests/` | `570801db` | `5b6336a6` | 4 | 4 matches, none excluded | 1.209 requests per half-move (range 1.196 to 1.238) beside the old 1.18 to 1.22 (runs 048 to 051); no pass rule. Refused moves 3.31 per 100 half-moves, 29 turns without a call | 1.1455 |
+| Viewer showcase (issue #2, `docs/RERUN-PLAN-VIEWER.md`), row 7: the arm `fresh-compact` with one game, seed 41 | `chess/viewer/chess-001` | `b827f9e3` | `200ef2f5` | 8 | 1 match | 0-1, Qg2# after 58 half-moves; 5 refused moves | 0.0541 |

@@ -9,6 +9,7 @@ runs of the old platform are not part of this repository; the old platform is re
 | Run | Path on `data/runs` | Data commit | Code commit | Runtime | Cost (USD) | Result |
 |---|---|---|---|---:|---:|---|
 | Live baseline of 1.0 (A124; issue M6-24, run 1 of the plan), the default game (three games, 3x3, a brain for both teams), seed 7, purpose `exploratory` | `tictactoe/baseline/tictactoe-001` | `2c42bcba` on `data/runs` | `155d497e`, clean tree (`kernel.dirty: false`) | 8 | 0.0785 of the cap 0.30 | the match was over after 24 ticks (`grid.match`), exit 0; three draws (`grid.tally` X 0, O 0, draw 3); 15 of 15 moves scored by `optimal-referee` optimal; no forfeit |
+| Viewer showcase (issue #2, `docs/RERUN-PLAN-VIEWER.md`), row 2, the default game, seed 7, purpose `exploratory` | `tictactoe/viewer/tictactoe-001` | `b827f9e3` | `200ef2f5` | 8 | 0.0708 of the cap 0.30 | three draws (`grid.match`, #3285), the same nine moves in each game |
 
 The folder verifies with `swt log verify` (3488 lines), replays equal with `swt replay --game` (3488 lines), is clean
 under `swt scan` (keys of 2 providers held) and holds a `REPORT.md` written with `--game`; its manifest matches the
