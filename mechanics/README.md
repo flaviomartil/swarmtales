@@ -33,6 +33,7 @@ issues land.
 | [`morris-referee`](morris-referee/README.md) | morris teams (M4) |
 | [`convoy`](convoy/README.md) | Convoy (M4) |
 | [`salt-market`](salt-market/README.md) | Salt Market (M4) |
+| [`market`](market/README.md) | no game yet: a price feed and paper portfolios (#11) |
 
 The first five of the city slice are base mechanics; `puzzles`, `court` and the twelve of M4 are game mechanics. `exile` names no
 other mechanic: `ledger` and `puzzles` listen to its one event, and the gate `scripts/gates/exile-alone.test.ts`

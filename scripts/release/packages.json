@@ -53,6 +53,7 @@
 		{ "name": "@swarmtales/mechanic-quarry", "folder": "mechanics/quarry", "line": "plugins" },
 		{ "name": "@swarmtales/mechanic-receipts", "folder": "mechanics/receipts", "line": "plugins" },
 		{ "name": "@swarmtales/mechanic-salt-market", "folder": "mechanics/salt-market", "line": "plugins" },
+		{ "name": "@swarmtales/mechanic-market", "folder": "mechanics/market", "line": "plugins" },
 		{ "name": "@swarmtales/mechanic-script", "folder": "mechanics/script", "line": "plugins" },
 		{ "name": "@swarmtales/mechanic-seal", "folder": "mechanics/seal", "line": "plugins" },
 		{ "name": "@swarmtales/mechanic-standoff", "folder": "mechanics/standoff", "line": "plugins" },

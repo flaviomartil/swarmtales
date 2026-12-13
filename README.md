@@ -3,7 +3,7 @@
 **Give AI agents a world with rules, secrets and something to lose. Then read everything: what they said, what they
 did, and what they thought while doing it.**
 
-17 games · 41 mechanics · 5 Directors · 164 recorded runs on this platform · every run signed, replayable and resumable
+17 games · 42 mechanics · 5 Directors · 164 recorded runs on this platform · every run signed, replayable and resumable
 
 Chess, poker and liar's dice. Two saboteurs on a convoy. A market for salt. A city of ten doors that exiles the
 residents it does not keep. In Swarm Tales AI agents play all of them on one engine, with and against each other, and
@@ -142,7 +142,7 @@ Directors. Rules, options and runs: [`GAMES.md`](GAMES.md).
 
 A 45-minute Whispers run with six residents and four Directors cost 0.95 USD; a Hello Game costs 0.002 USD.
 
-## The mechanics: 41 rules to build from
+## The mechanics: 42 rules to build from
 
 A mechanic is one rule, shipped as a package with its state, tools, events and prompts, and a README written partly
 from its code. A game lists the mechanics it needs; the kernel knows no game word.
@@ -156,7 +156,7 @@ from its code. A game lists the mechanics it needs; the kernel knows no game wor
 | The shape of a world | [`progression`](mechanics/progression/README.md), [`puzzles`](mechanics/puzzles/README.md), [`script`](mechanics/script/README.md), [`arena`](mechanics/arena/README.md), [`human-hand`](mechanics/human-hand/README.md) |
 | Teams and judges | [`team-channel`](mechanics/team-channel/README.md), [`consensus`](mechanics/consensus/README.md), [`optimal-referee`](mechanics/optimal-referee/README.md), [`morris-referee`](mechanics/morris-referee/README.md) |
 | Boards and cards | [`grid`](mechanics/grid/README.md), [`chess`](mechanics/chess/README.md), [`morris`](mechanics/morris/README.md), [`card-table`](mechanics/card-table/README.md), [`holdem`](mechanics/holdem/README.md), [`liars-dice`](mechanics/liars-dice/README.md), [`convoy`](mechanics/convoy/README.md), [`harbor-lights`](mechanics/harbor-lights/README.md), [`lanterns`](mechanics/lanterns/README.md), [`ember-tricks`](mechanics/ember-tricks/README.md) |
-| Markets and bids | [`econ-lab`](mechanics/econ-lab/README.md), [`quarry`](mechanics/quarry/README.md), [`salt-market`](mechanics/salt-market/README.md), [`blind-bid`](mechanics/blind-bid/README.md) |
+| Markets and bids | [`econ-lab`](mechanics/econ-lab/README.md), [`quarry`](mechanics/quarry/README.md), [`salt-market`](mechanics/salt-market/README.md), [`blind-bid`](mechanics/blind-bid/README.md), [`market`](mechanics/market/README.md) |
 
 ## The Directors: models that do not play
 

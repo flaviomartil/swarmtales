@@ -548,6 +548,7 @@ row of M4: a builder's branch is removed after the merge, so its first commit is
 | 437 | #3 | contributors: first steps in CONTRIBUTING, social preview, five good first issues (#4 to #8) | after 1.0 | the squash commit of #3 | 11:55 | not recorded | - | 0.3 | not recorded | +34 -2 | 0 | 0 | 34 | one session of the project thread; no model run; description, topics and the upload of the preview are repository settings the owner sets by hand |
 | 438 | #10 | release: publish the listed packages to npm from a workflow, owner commands with `--filter` | after 1.0 | the squash commit of #10 | 19:35 | not recorded | - | 0.6 | not recorded | +80 -5 | 0 | 2 | 78 | one session of the project thread; no model run; a dry run of all 55 listed packages passed locally; the real publish waits on the owner's go (O12) |
 | 439 | #10 | release workflow: `--no-scan` on the runner (no key held there), pipefail on the check step | after 1.0 | the fix commit of #10 | 19:50 | not recorded | - | 0.2 | not recorded | +25 -6 | 0 | 1 | 24 | same session; the first dry run on GitHub stopped because `swt scan` had no key to look for and the pipe hid the exit code |
+| 440 | #11 | market: a price feed per step and paper portfolios against buy-and-hold | after 1.0 | the squash commit of #11 | 20:05 | not recorded | - | 0.6 | not recorded | +1300 -3 | 520 | 300 | 90 | one builder session of the project thread and one challenger subagent (80169 tokens); no model run; 452 hand-written code lines, over the 400 of the issue rule (decision A163) |
 
 ## Sessions without a row
 

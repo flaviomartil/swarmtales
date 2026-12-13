@@ -151,6 +151,9 @@
 			"path": "mechanics/optimal-referee"
 		},
 		{
+			"path": "mechanics/market"
+		},
+		{
 			"path": "mechanics/petitions"
 		},
 		{
