@@ -1,7 +1,38 @@
 # Contributing
 
-Read [`CLAUDE.md`](CLAUDE.md) for the rules of this repository. This page holds the terms under which a contribution
-comes in.
+Read [`CLAUDE.md`](CLAUDE.md) for the rules of this repository. This page holds the first steps and the terms under
+which a contribution comes in.
+
+## First steps
+
+You need Node 22.19 or newer (the checks run on the version in [`.node-version`](.node-version)) and pnpm. Nothing
+here needs a model key: every test runs offline against a fake model.
+
+```sh
+git clone --branch develop https://github.com/swarmtales/swarmtales.git && cd swarmtales
+pnpm install --frozen-lockfile
+pnpm swt run games/hello/game.ts --fake    # plays the Hello Game with the fake model, in about a second
+pnpm vitest --run mechanics/grid           # the tests of one package
+```
+
+Then pick an issue. Issues labelled
+[`good first issue`](https://github.com/swarmtales/swarmtales/labels/good%20first%20issue) are small and say which
+files they may touch and which test proves them done. Comment on the issue before you start, so two people do not
+build the same thing. An idea of your own starts as an issue too: a new game or mechanic is talked through there
+before anything is built.
+
+Where to read on:
+
+- [`README.md`](README.md): what the platform is, and the [run viewer](https://swarmtales.github.io/swarmtales/).
+- [`docs/GLOSSARY.md`](docs/GLOSSARY.md): the words the code and the docs use. A lint rejects the retired ones.
+- [`docs/LAYERS.md`](docs/LAYERS.md): which package may import which.
+- [`docs/tutorials/`](docs/tutorials/): a game, a mechanic, a Director and a scheduler, each built step by step.
+- [`docs/LESSONS-LEARNED.md`](docs/LESSONS-LEARNED.md): what the agents did with gaps in the rules, and the open
+  problems.
+
+While you work, run the tests of the packages you change. `pnpm check` runs every gate (lint, types, tests, layers,
+licences, sign-off) and takes some minutes; run it once before you open the pull request. A pull request that does
+not use a model leaves the token columns of the record empty.
 
 ## Licence of contributions
 
