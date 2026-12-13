@@ -23,6 +23,7 @@ Every run plays from a clean clone (`git status --porcelain` prints nothing), so
 | 8 | Whispers `whispers`, seed 11, 45 ticks | `swt run games/whispers/game.ts --seed 11 $H --thinking low $GM --budget 1.00 $L --purpose exploratory --out $RUNS/whispers/viewer` | 1.00 | 0.25 to 0.95 |
 | 9 | City, Act I, seed 7: the base of run 10 | `swt run games/city/game.ts --seed 7 $H --thinking medium $GM --pause-on progression.act_ended --budget 0.20 $L --purpose exploratory --out $RUNS/city/viewer-base` | 0.20 | 0.07 |
 | 9b | City, Act I, seed 11: a second base, played because run 9 did not reach the end of Act I (added after run 9, see below) | as 9 with `--seed 11` | 0.20 | 0.07 |
+| 9c | City, Act I, seed 13: a third base, after the freeze of 9 and 9b was read (P505); `--snapshot-at 12,24` so that a frozen base stays resumable | as 9 with `--seed 13 --snapshot-at 12,24` | 0.20 | 0.07 |
 | 10 | City, Act II from the base to its end | `swt resume $RUNS/city/viewer-base/<base> --game games/city/game.ts $H --thinking medium $GM --budget 0.80 $L --purpose exploratory --out $RUNS/city/viewer` | 0.80 | 0.35 |
 
 Caps 3.53 USD in all, under the ledger's 4; expected about 1.5. Runs 1 to 6 may run side by side; 7, 8 and 9 to 10
@@ -38,6 +39,9 @@ links moved to the new runs where the old ones point at runs that do not exist h
   from tick 6, A02, A03 and A06 at levels 3 and 4, the act brake was written at tick 24 (#3496), and the run ended at
   its cap of 0.20 USD after 55 ticks (#5493) with no snapshot, so run 10 refused it (`SWT-X008`). Row 9b was added
   after it, inside the ledger's cap; run 10 plays from 9b's base.
+- **Run 9b** (`city/viewer-base/city-002`) froze too (from minute 2, cap after 75 ticks). Row 9c was added on
+  2026-12-13 after the diagnosis of P505, inside the ledger's cap; run 10 plays from 9c's base if it pauses on
+  `progression.act_ended`, and is not played otherwise.
 - **`kernel.dirty: true`** in every run after run 1: the only changed file of the clone was this plan's ledger,
   `games/viewer-ledger.jsonl`, which the runs write. Before 9b the ledger is committed, and 9b and 10 again show the
   ledger alone.
