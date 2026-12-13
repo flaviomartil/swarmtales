@@ -37,15 +37,16 @@ export function treeProblems(root: string, branch: string): readonly string[] {
 }
 
 /**
- * The owner's publish commands (O12), in dependency order; printed, never run.
+ * The owner's publish commands (O12), in dependency order; printed, never run. Each names its package with
+ * `--filter`: pnpm 10 hands the folder of `--dir <folder> publish` on to `npm publish`, which refuses it (issue #10).
  *
  * @param packages - The listed packages.
  * @returns The commands with their comments.
  */
 export function publishCommands(packages: readonly ListedPackage[]): readonly string[] {
 	return [
-		"# O12, the owner's hand, after the milestone review of M6 and O2: publish in dependency order; pnpm asks for the 2FA code",
-		...publishOrder(packages).map((entry) => `pnpm --dir ${entry.folder} publish --access public`),
+		"# O12, the owner's go: the workflow release (.github/workflows/release.yml) runs these lines; by hand, pnpm asks for the 2FA code",
+		...publishOrder(packages).map((entry) => `pnpm --filter ${entry.name} publish --access public`),
 		"# check: pnpm release:names --owner <npm user> shows every name held by the owner",
 	];
 }

@@ -101,7 +101,7 @@ describe("the version lines", () => {
 		expect(versionProblems(packages, "1.0.0")).toEqual([]);
 		expect(versionProblems(packages, "1.0.1")).toEqual(["the platform line is at 1.0.0, not at 1.0.1"]);
 		expect(publishOrder(packages).map((entry) => entry.name)).toEqual(["sdk", "cli", "grid"]);
-		expect(publishCommands(packages)[1]).toBe("pnpm --dir packages/sdk publish --access public");
+		expect(publishCommands(packages)[1]).toBe("pnpm --filter sdk publish --access public");
 	});
 
 	it("writes both lines into the listed packages and CITATION.cff", () => {

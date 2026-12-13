@@ -1,0 +1,70 @@
+# SPDX-License-Identifier: LicenseRef-SUL-1.0
+# Publishes the listed packages of the release (scripts/release/packages.json, A123) to npm, with provenance (issue #10,
+# O12 in docs/RELEASE.md, step 7). Started by hand from `main` only; each real publish is the owner's go. With the
+# input `publish` false (the default) it is a dry run: `pnpm release:check` (build, tarball checks, scan) and then
+# `publish --dry-run` of every package. With `publish` true it publishes in dependency order; a version already on the
+# registry is skipped, so a failed run can be started again; one failed package does not stop the others, and the job
+# fails at the end naming them. The token is the repository secret NPM_TOKEN (a granular token of the scope
+# @swarmtales); it reaches npm only through the .npmrc that setup-node writes outside the work tree and is never printed.
+# Actions are pinned by commit; the licence gate checks that (scripts/licences/allowlist.ts).
+name: release
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publish for real (false: dry run only)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up pnpm (version from package.json)
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - name: Set up Node (version from .node-version) and the registry
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - name: Release check (build, pack, tarball checks, scan)
+        run: pnpm -s release:check --branch HEAD | tee "$RUNNER_TEMP/release-check.txt"
+      - name: Publish in dependency order
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          PUBLISH: ${{ inputs.publish }}
+        run: |
+          set -u
+          names=$(sed -n 's/^pnpm --filter \([^ ]*\) publish --access public$/\1/p' "$RUNNER_TEMP/release-check.txt")
+          [ -n "$names" ] || { echo "release: no publish command in the output of release:check"; exit 1; }
+          if [ "$PUBLISH" = "true" ]; then mode=""; export NPM_CONFIG_PROVENANCE=true; else mode="--dry-run"; fi
+          failed=""; done_count=0; skipped=0
+          for name in $names; do
+            version=$(node -e 'const l=require("./scripts/release/packages.json").packages.find((p)=>p.name===process.argv[1]);console.log(require("./"+l.folder+"/package.json").version)' "$name")
+            status=$(curl -s -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/${name/\//%2f}/$version")
+            if [ "$status" = "200" ]; then echo "skip $name@$version: on the registry"; skipped=$((skipped+1)); continue; fi
+            echo "::group::$name@$version ${mode:-publish}"
+            if pnpm --filter "$name" publish --access public --no-git-checks $mode; then done_count=$((done_count+1)); else failed="$failed $name@$version"; fi
+            echo "::endgroup::"
+            if [ -z "$mode" ]; then sleep 3; fi
+          done
+          echo "release: ${done_count} ${mode:-published}, ${skipped} skipped, failed:${failed:- none}"
+          [ -z "$failed" ]
