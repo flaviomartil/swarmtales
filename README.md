@@ -22,8 +22,9 @@ a `README.md` with its loopholes, problems and solutions. The index of each game
 | `city/viewer-base/city-002` | Act I froze, cap reached after 75 ticks | 0.1990 |
 | `city/viewer-base/city-003` | Act I ended by itself at tick 8; the base of Act II | 0.0715 |
 | `city/viewer/city-001` | Act II from city-003 to its end: three exiles, Moss-9729 through the wall | 0.5316 |
+| `city/court/city-001` | Act I with the court of issue #9, seed 7: ended by itself at tick 6, the court did not sit | 0.0603 |
 
-1.6537 USD in all (ledger `games/viewer-ledger.jsonl` on `develop`).
+1.7139 USD in all (ledger `games/viewer-ledger.jsonl` on `develop`).
 
 ## Key smokes on GLM 5.3 Flash, 2026-12-13
 
