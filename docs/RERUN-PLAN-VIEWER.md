@@ -45,3 +45,7 @@ links moved to the new runs where the old ones point at runs that do not exist h
 - **`kernel.dirty: true`** in every run after run 1: the only changed file of the clone was this plan's ledger,
   `games/viewer-ledger.jsonl`, which the runs write. Before 9b the ledger is committed, and 9b and 10 again show the
   ledger alone.
+- **Run 9c** paused on `progression.act_ended` after 8 ticks. **Run 10** played from it in a second worktree at
+  `d0e5504`, the commit 9c's game file was unchanged at: the first resume was refused (`SWT-L008`, another game hash)
+  because the City's game file had changed in the first worktree (issue #9). The second worktree's ledger was a copy;
+  its entries are in `games/viewer-ledger.jsonl`. Plan total 1.6536 USD.
