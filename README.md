@@ -22,3 +22,7 @@ a `README.md` with its loopholes, problems and solutions. The index of each game
 | `city/viewer-base/city-002` | Act I froze, cap reached after 75 ticks | 0.1990 |
 
 1.0506 USD in all (ledger `games/viewer-ledger.jsonl` on `develop`).
+
+## Key smokes on GLM 5.3 Flash, 2026-12-13
+
+`hello/smoke-glm/` (README there): two Hello Game runs on OpenRouter, 0.0037 USD, outside the plan.
