@@ -29,7 +29,7 @@ viewer.
   because the rook on e2 protects g2"* ([`#1189`](https://swarmtales.github.io/swarmtales/#run=chess/viewer/chess-001&view=replay&seq=1189)), then played the
   mate, 29. ... Qg2# ([`#1192`](https://swarmtales.github.io/swarmtales/#run=chess/viewer/chess-001&view=replay&seq=1192)).
 
-[![The run viewer replaying a recorded run](docs/assets/viewer-replay.png)](https://swarmtales.github.io/swarmtales/#run=econ-lab/viewer/econ-lab-002&view=replay&seq=1014)
+[![The run viewer at #1014: seat A04 writes that B strictly dominates A](docs/assets/viewer-replay.png)](https://swarmtales.github.io/swarmtales/#run=econ-lab/viewer/econ-lab-002&view=replay&seq=1014)
 All recorded runs open in the [run viewer](https://swarmtales.github.io/swarmtales/), no account and no key needed: replay,
 highlights, report, charts and the chain check, in the browser.
 
