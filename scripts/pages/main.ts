@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: LicenseRef-SUL-1.0
 /**
- * `pnpm pages:pack <data-runs-folder>`: packs every run of a checkout of the branch `data/runs` into
- * `apps/viewer-web/dist/runs/`, then checks the whole artifact and prints its size.
+ * `pnpm pages:pack [data-runs-folder]`: packs every run of a checkout of the branch `data/runs` into
+ * `apps/viewer-web/dist/runs/`, then checks the whole artifact and prints its size. Without a folder (the repository has
+ * no `data/runs` yet) the artifact is the app alone, which opens on its launcher.
  * Run after `pnpm --filter @swarmtales/viewer-web build`, by `.github/workflows/pages.yml`. Exits 1 on a broken rule.
  */
 import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
@@ -42,12 +43,8 @@ function check(): readonly string[] {
 }
 
 const dataRuns = process.argv[2];
-if (dataRuns === undefined) {
-	console.error("usage: pnpm pages:pack <data-runs-folder>");
-	process.exit(1);
-}
-const count = pack(resolve(process.cwd(), dataRuns));
+const count = dataRuns === undefined ? 0 : pack(resolve(process.cwd(), dataRuns));
 const problems = check();
 for (const problem of problems) console.error(`pages artifact: ${problem}`);
 if (problems.length > 0) process.exit(1);
-console.log(`pages artifact: the app and ${String(count)} runs`);
+console.log(count === 0 ? "pages artifact: the app alone, no runs" : `pages artifact: the app and ${String(count)} runs`);
