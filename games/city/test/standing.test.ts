@@ -20,8 +20,8 @@ import { fakeRun, RECORDS } from "./fake.ts";
 
 const VARIANT = { cast: ["auditor", "banner", "believer", "broker", "candle", "clerk"], figureDirection: 6, gmDirection: 10, activation: "always", passesPerMinute: 2, classifier: false };
 
-/** The last tick of Act I in the fake run of seed 11 at the default dials. */
-const ACT_ONE = 27;
+/** The last tick of Act I in the fake run of seed 11 at the default dials (36 since the brake moved to minute 12, issue #9). */
+const ACT_ONE = 36;
 
 const runOf = (name: string, seed: number, overrides: Readonly<Record<string, unknown>>) => {
 	const game = cityGame(Value.Parse(CityParams, Value.Default(CityParams, { ...overrides })));

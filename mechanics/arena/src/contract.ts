@@ -53,6 +53,15 @@ export const RunFrameEvents = defineEvents("arena", {
 		{ act: Type.String({ description: "The act's title" }), fromLevel: Int("Its first level"), toLevel: Int("Its last level"), startedAt: Int("The tick it began"), maxMinutes: Int("Its brake, in ticks"), behind: Behind },
 		{ description: "An act ran its `maxMinutes` with residents still inside it; written once per act" },
 	),
+	brake_court_called: Type.Object(
+		{ fromLevel: Int("The act's first level"), holder: Id, door: Int("The door"), lacking: Type.Array(Id, { description: "The teammates that lack the fragment" }), until: Int("The tick of the verdict") },
+		{ description: "The brake's court drew a holder by lot (issue #9)" },
+	),
+	brake_court_kept: Type.Object({ fromLevel: Int("The act's first level"), holder: Id, door: Int("The door") }, { description: "The drawn holder's teammates all hold its fragment at the verdict" }),
+	brake_court_fined: Type.Object(
+		{ fromLevel: Int("The act's first level"), holder: Id, door: Int("The door"), lacking: Type.Array(Id, { description: "Who still lacks it" }), penalty: Type.Number({ description: "The points burned" }) },
+		{ description: "A teammate still lacks the drawn holder's fragment at the verdict: the points are burned" },
+	),
 	run_end: Type.Object(
 		{ reason: Type.Optional(Type.String({ description: "Why the run stopped, when a stop rule named it" })), standings: Standings },
 		{ description: "The run is over: the reason and the last standings, after every other mechanic's end" },

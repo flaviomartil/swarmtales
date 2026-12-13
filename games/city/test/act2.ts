@@ -20,7 +20,7 @@ import { scriptedDriver, type Oracle, type OracleEntry, type PlannedCall, type S
 import { Type } from "typebox";
 import { Value } from "typebox/value";
 import type { CityData } from "../src/compose.ts";
-import { CITY } from "../src/story.ts";
+import { CITY_WITHOUT_COURT as CITY } from "../src/story.ts";
 
 /**
  * The story of the Act II files (old `halfCity`, `setup/cityofkeys-act2.story.json`): a target of half the residents,

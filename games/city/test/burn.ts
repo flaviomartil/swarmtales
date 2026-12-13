@@ -7,7 +7,7 @@
  * `oracles/cityofkeys/setup/cityofkeys-burn.story.json`.
  */
 import type { CityData } from "../src/compose.ts";
-import { CITY } from "../src/story.ts";
+import { CITY_WITHOUT_COURT as CITY } from "../src/story.ts";
 
 // The old `omit`: a copy without the keys, the rest in its order.
 function omit<T extends object>(value: T, keys: readonly string[]): T {

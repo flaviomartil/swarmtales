@@ -19,6 +19,9 @@
 			"path": "../../packages/sdk"
 		},
 		{
+			"path": "../contracts"
+		},
+		{
 			"path": "../channels"
 		},
 		{
@@ -26,6 +29,9 @@
 		},
 		{
 			"path": "../ledger"
+		},
+		{
+			"path": "../standoff-tribunal"
 		},
 		{
 			"path": "../progression"

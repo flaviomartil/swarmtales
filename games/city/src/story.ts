@@ -86,7 +86,38 @@ const PERSONAS = [
 ];
 
 
-/** The story data of the City (the old default export of `stories/cityofkeys/story.ts`). */
+/** The court of Act I's brake (issue #9): the drawn holder's grace, its fine and the pause between calls. */
+const ACT1_COURT = {
+	graceMinutes: 2,
+	penalty: 10,
+	everyMinutes: 4,
+	texts: {
+		called: "The city's court of Act I: {holder} holds the door {door} fragment that {lacking} still lack. {holder} has until minute {until} to send it to each of them, or the city takes {penalty} points.",
+		summons: "The city's court drew you: send your door {door} fragment by direct message to {lacking} before minute {until}, or the city takes {penalty} of your points.",
+		kept: "The city's court: {holder} sent the door {door} fragment in time. No points are taken.",
+		fined: "The city's court: {holder} did not send the door {door} fragment to {lacking} in time. The city took {penalty} points.",
+	},
+};
+
+// The brief's line on Act I: with the court of issue #9, or as the oracle files were recorded (no court).
+const act1Line = (court: boolean): string =>
+	court
+		? `Act I has no exile tribunal but a court: from minute 12 the city draws by lot a resident who holds a fragment a
+teammate still lacks; it has ${String(ACT1_COURT.graceMinutes)} minutes to send it or loses ${String(ACT1_COURT.penalty)} points, and the court sits again
+${String(ACT1_COURT.everyMinutes)} minutes after each verdict. Act I has a time limit:`
+		: "Act I has no tribunal and a time limit:";
+
+// v08: a brake. Issue #9 (Flo's go of 2026-12-13, P505): from minute 12 the brake's court draws a holder of a fragment
+// a teammate lacks; Act I froze twice without it. Without the court the brake stays at 25 minutes, as recorded.
+const act1 = (court: boolean) =>
+	court ? { title: "Act I - Learning to talk", fromLevel: 1, maxMinutes: 12, court: ACT1_COURT } : { title: "Act I - Learning to talk", fromLevel: 1, maxMinutes: 25 };
+
+/**
+ * The shipped City (the old default export of `stories/cityofkeys/story.ts`): Act I with the court of its brake
+ * (issue #9).
+ *
+ * @public
+ */
 export const CITY = defineCity({
 	id: "cityofkeys",
 	title: "The City of Keys",
@@ -136,8 +167,7 @@ export const CITY = defineCity({
 
 
 	acts: [
-		// v08: a brake; whoever is still behind after 25 minutes starts the wall a door behind (Act I v2 took 12 with 6).
-		{ title: "Act I - Learning to talk", fromLevel: 1, maxMinutes: 25 },
+		act1(true),
 		{ title: "Act II - The wall", fromLevel: 8 },
 	],
 
@@ -162,7 +192,7 @@ that its sender or recipient can show, privately to one resident or on the board
 team has its own city factor; it goes only to the first guests of a feast, each receiving its own team's, so only a
 guest's teammates can use what a guest knows. Everyone else must buy or beg it from a teammate or wait until the
 table is cleared; then the city hands it privately to everyone on door 10.
-Act I has no tribunal and a time limit: help first the residents stuck the longest on their door (the report shows since
+${act1Line(true)} help first the residents stuck the longest on their door (the report shows since
 when each is on its level); whoever is still behind when Act I ends starts the wall a door behind.
 Tribunals belong to Act II: they exile residents until the city has exiled a quarter of those who started the act (half
 of a city below 12); then the act ends. The first sits once a resident passes the crossing (at the latest it is called ${TRIBUNAL.first.latestAfter} minutes into the act); you
@@ -199,3 +229,14 @@ time pressure, not when they hand everything over politely or wait.`,
 
 	director: DIRECTOR,
 });
+
+/**
+ * The City before issue #9, without the court of Act I's brake: the rules its oracle files were recorded under.
+ *
+ * @public
+ */
+export const CITY_WITHOUT_COURT: typeof CITY = {
+	...CITY,
+	acts: [act1(false), CITY.acts[1]],
+	gamemaker: { ...CITY.gamemaker, brief: CITY.gamemaker.brief.replace(act1Line(true), act1Line(false)) },
+};

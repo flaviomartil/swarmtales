@@ -16,7 +16,7 @@ long. The budget and the snapshot checkpoint of the old arena are the platform's
 | Id | `arena` |
 | Summary | The City's run frame reduced to its game rules: start and end, the standings per tick, the stop rules and the act brakes. |
 | Requires | `progression` (from [progression](../progression/README.md)), `ledger` (from [ledger](../ledger/README.md)) |
-| Uses when loaded | `exile` (from [exile](../exile/README.md)), `tribunal-view` (from [tribunal](../tribunal/README.md)) |
+| Uses when loaded | `exile` (from [exile](../exile/README.md)), `tribunal-view` (from [tribunal](../tribunal/README.md)), `holdout-pieces` (from [puzzles](../puzzles/README.md)), `channels` (from [channels](../channels/README.md)), `identity` (from [names](../names/README.md)) |
 | Provides | none |
 | State | kept, snapshot slice version 1 |
 | Games | [city](../../games/city/README.md), [whispers](../../games/whispers/README.md) |
@@ -97,6 +97,40 @@ Audience: everyone
 | `behind[].agent` | string | yes | A resident id, for example `A01` |
 | `behind[].level` | integer | yes | Its level |
 
+### `brake_court_called`
+
+Audience: everyone
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `fromLevel` | integer | yes | The act's first level |
+| `holder` | string | yes | A resident id, for example `A01` |
+| `door` | integer | yes | The door |
+| `lacking` | string[] | yes | The teammates that lack the fragment |
+| `until` | integer | yes | The tick of the verdict |
+
+### `brake_court_kept`
+
+Audience: everyone
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `fromLevel` | integer | yes | The act's first level |
+| `holder` | string | yes | A resident id, for example `A01` |
+| `door` | integer | yes | The door |
+
+### `brake_court_fined`
+
+Audience: everyone
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `fromLevel` | integer | yes | The act's first level |
+| `holder` | string | yes | A resident id, for example `A01` |
+| `door` | integer | yes | The door |
+| `lacking` | string[] | yes | Who still lacks it |
+| `penalty` | number | yes | The points burned |
+
 ### `run_end`
 
 Audience: everyone
@@ -132,6 +166,11 @@ Audience: everyone
 | `acts[].title` | string | required | The act's title |
 | `acts[].fromLevel` | integer ≥ 1 | required | A level number |
 | `acts[].maxMinutes` | integer ≥ 1 | unset | The act's brake: ticks after its start before `act_brake` is written. |
+| `acts[].court` | object | unset | The court of an act's brake |
+| `acts[].court.graceMinutes` | integer ≥ 1 | required | Ticks the drawn holder has to send its fragment. |
+| `acts[].court.penalty` | integer ≥ 0 | required | Points burned when a teammate still lacks the fragment after the grace. |
+| `acts[].court.everyMinutes` | integer ≥ 1 | required | Ticks after a verdict before the next call. |
+| `acts[].court.texts` | object | required | The game's texts of the court |
 | `tribunalAct` | integer ≥ 1 | unset | The first level of the tribunal's act: the tribunal ends that act, it has no brake. |
 
 <!-- /generated:options -->

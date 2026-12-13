@@ -15,7 +15,7 @@ import { join, relative } from "node:path";
 import { Type } from "typebox";
 import { Value } from "typebox/value";
 import { describe, expect, it } from "vitest";
-import { CITY } from "../src/story.ts";
+import { CITY, CITY_WITHOUT_COURT } from "../src/story.ts";
 import { ACT2 } from "./act2.ts";
 import { BURN } from "./burn.ts";
 
@@ -51,7 +51,8 @@ function withoutModels(value: unknown): unknown {
 
 describe("city: carried byte for byte", () => {
 	it("serialises the story data to its old setup file", () => {
-		expect(`${JSON.stringify(withoutModels(CITY), null, "\t")}\n`).toBe(readFileSync(join(ROOT, "oracles", "cityofkeys", "setup", "cityofkeys.story.json"), "utf8"));
+		// The carried story is the City before the court of Act I (issue #9).
+		expect(`${JSON.stringify(withoutModels(CITY_WITHOUT_COURT), null, "\t")}\n`).toBe(readFileSync(join(ROOT, "oracles", "cityofkeys", "setup", "cityofkeys.story.json"), "utf8"));
 	});
 
 	// M5-46: the reduced City of the burn file, as the old `fragmentCity` built it.

@@ -15,6 +15,7 @@
  */
 import type { RunEnd } from "@swarmtales/contracts";
 import { ProgressionService } from "@swarmtales/mechanic-progression/contract";
+import { runCourts } from "./court.ts";
 import type { RunFrameCtx } from "./head.ts";
 import { alive, standings, stopReason } from "./stop.ts";
 
@@ -84,6 +85,7 @@ export function tickEnded(ctx: RunFrameCtx): void {
 	}
 	ctx.emit("round_end", { round: roundOf(ctx), standings: standings(ctx, state.activated) });
 	applyBrakes(ctx);
+	runCourts(ctx);
 	if (ctx.tick >= ctx.ticks - 1) state.reason ??= stopReason(ctx);
 }
 

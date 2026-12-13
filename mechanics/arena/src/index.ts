@@ -16,7 +16,7 @@ import { runFrameHead } from "./head.ts";
 import { seatsDecided, stopReason } from "./stop.ts";
 
 export { RunFrameEvents, Standing, TribunalViewService } from "./contract.ts";
-export { runFrameHead, RunFrameOptions, RunFrameSlice, type RunFrameCtx, type RunFrameState, type RunFrameView } from "./head.ts";
+export { Court, runFrameHead, RunFrameOptions, RunFrameSlice, type CourtSession, type RunFrameCtx, type RunFrameState, type RunFrameView } from "./head.ts";
 
 /**
  * The arena: the run's start and end lines, the standings per tick, the stop rules and the act brakes.

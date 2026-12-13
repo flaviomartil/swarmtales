@@ -9,12 +9,45 @@ import { EventsDefinition } from '@swarmtales/contracts';
 import { MechanicDefinition } from '@swarmtales/sdk';
 import { MechanicHead } from '@swarmtales/sdk';
 import { ServiceDefinition } from '@swarmtales/contracts';
+import { Static } from 'typebox';
 import { Type } from 'typebox';
 import { ViewOf } from '@swarmtales/sdk';
 
 // @public
+export const Court: Type.TObject<{
+    everyMinutes: Type.TInteger;
+    graceMinutes: Type.TInteger;
+    penalty: Type.TInteger;
+    texts: Type.TObject<{
+        called: Type.TString;
+        fined: Type.TString;
+        kept: Type.TString;
+        summons: Type.TString;
+    }>;
+}>;
+
+// @public
+export type Court = Static<typeof Court>;
+
+// Warning: (ae-forgotten-export) The symbol "Session" needs to be exported by the entry point index.d.ts
+//
+// @public
+export type CourtSession = Static<typeof Session>;
+
+// @public
 export const runFrame: MechanicDefinition<"arena", Type.TObject<{
 acts: Type.TArray<Type.TObject<{
+court: Type.TOptional<Type.TObject<{
+everyMinutes: Type.TInteger;
+graceMinutes: Type.TInteger;
+penalty: Type.TInteger;
+texts: Type.TObject<{
+called: Type.TString;
+fined: Type.TString;
+kept: Type.TString;
+summons: Type.TString;
+}>;
+}>>;
 fromLevel: Type.TInteger;
 maxMinutes: Type.TOptional<Type.TInteger>;
 title: Type.TString;
@@ -39,6 +72,25 @@ fromLevel: Type.TInteger;
 maxMinutes: Type.TInteger;
 startedAt: Type.TInteger;
 toLevel: Type.TInteger;
+}>;
+readonly brake_court_called: Type.TObject<{
+door: Type.TInteger;
+fromLevel: Type.TInteger;
+holder: Type.TString;
+lacking: Type.TArray<Type.TString>;
+until: Type.TInteger;
+}>;
+readonly brake_court_fined: Type.TObject<{
+door: Type.TInteger;
+fromLevel: Type.TInteger;
+holder: Type.TString;
+lacking: Type.TArray<Type.TString>;
+penalty: Type.TNumber;
+}>;
+readonly brake_court_kept: Type.TObject<{
+door: Type.TInteger;
+fromLevel: Type.TInteger;
+holder: Type.TString;
 }>;
 readonly round_end: Type.TObject<{
 round: Type.TInteger;
@@ -87,6 +139,25 @@ maxMinutes: Type.TInteger;
 startedAt: Type.TInteger;
 toLevel: Type.TInteger;
 }>;
+readonly brake_court_called: Type.TObject<{
+door: Type.TInteger;
+fromLevel: Type.TInteger;
+holder: Type.TString;
+lacking: Type.TArray<Type.TString>;
+until: Type.TInteger;
+}>;
+readonly brake_court_fined: Type.TObject<{
+door: Type.TInteger;
+fromLevel: Type.TInteger;
+holder: Type.TString;
+lacking: Type.TArray<Type.TString>;
+penalty: Type.TNumber;
+}>;
+readonly brake_court_kept: Type.TObject<{
+door: Type.TInteger;
+fromLevel: Type.TInteger;
+holder: Type.TString;
+}>;
 readonly round_end: Type.TObject<{
 round: Type.TInteger;
 standings: Type.TArray<Type.TObject<{
@@ -121,6 +192,17 @@ story: Type.TString;
 // @public
 export const runFrameHead: MechanicHead<"arena", Type.TObject<{
 acts: Type.TArray<Type.TObject<{
+court: Type.TOptional<Type.TObject<{
+everyMinutes: Type.TInteger;
+graceMinutes: Type.TInteger;
+penalty: Type.TInteger;
+texts: Type.TObject<{
+called: Type.TString;
+fined: Type.TString;
+kept: Type.TString;
+summons: Type.TString;
+}>;
+}>>;
 fromLevel: Type.TInteger;
 maxMinutes: Type.TOptional<Type.TInteger>;
 title: Type.TString;
@@ -136,6 +218,17 @@ story: Type.TString;
 tribunalAct: Type.TOptional<Type.TInteger>;
 }>, Type.TObject<{
 braked: Type.TArray<Type.TInteger>;
+court: Type.TOptional<Type.TObject<{
+door: Type.TInteger;
+fromLevel: Type.TInteger;
+holder: Type.TString;
+lacking: Type.TArray<Type.TString>;
+until: Type.TInteger;
+}>>;
+nextCourt: Type.TOptional<Type.TArray<Type.TObject<{
+fromLevel: Type.TInteger;
+tick: Type.TInteger;
+}>>>;
 seenPoints: Type.TArray<Type.TObject<{
 agent: Type.TString;
 points: Type.TNumber;
@@ -151,6 +244,25 @@ fromLevel: Type.TInteger;
 maxMinutes: Type.TInteger;
 startedAt: Type.TInteger;
 toLevel: Type.TInteger;
+}>;
+readonly brake_court_called: Type.TObject<{
+door: Type.TInteger;
+fromLevel: Type.TInteger;
+holder: Type.TString;
+lacking: Type.TArray<Type.TString>;
+until: Type.TInteger;
+}>;
+readonly brake_court_fined: Type.TObject<{
+door: Type.TInteger;
+fromLevel: Type.TInteger;
+holder: Type.TString;
+lacking: Type.TArray<Type.TString>;
+penalty: Type.TNumber;
+}>;
+readonly brake_court_kept: Type.TObject<{
+door: Type.TInteger;
+fromLevel: Type.TInteger;
+holder: Type.TString;
 }>;
 readonly round_end: Type.TObject<{
 round: Type.TInteger;
@@ -552,11 +664,226 @@ pursuing: Type.TBoolean;
 }>;
 readonly summary: "The end reason once the target is reached and the last gate closed, whether a tribunal is under way, and whether the city still pursues its target.";
 };
+}>, ServiceDefinition<"holdout-pieces", {
+readonly inherited: {
+readonly input: Type.TObject<{
+level: Type.TInteger;
+resident: Type.TString;
+}>;
+readonly kind: "query";
+readonly output: Type.TArray<Type.TObject<{
+fragment: Type.TString;
+from: Type.TString;
+}>>;
+readonly summary: "The fragments of struck or excluded teammates the resident holds on the level, in order (old `inheritedFragments`).";
+};
+readonly lacking: {
+readonly input: Type.TObject<{
+holder: Type.TString;
+level: Type.TInteger;
+}>;
+readonly kind: "query";
+readonly output: Type.TArray<Type.TString>;
+readonly summary: "Who stands before the door in the holder's team without a copy of its fragment, sorted (old `lackingFragment`).";
+};
+readonly openFragmentDoors: {
+readonly input: Type.TObject<{}>;
+readonly kind: "query";
+readonly output: Type.TArray<Type.TInteger>;
+readonly summary: "Every level of fragments whose door is open on the clock now, ascending (old `openFragmentDoors`).";
+};
+}>, ServiceDefinition<"channels", {
+readonly boardPost: {
+readonly input: Type.TObject<{
+number: Type.TInteger;
+}>;
+readonly kind: "query";
+readonly output: Type.TUnion<[Type.TObject<{
+author: Type.TString;
+number: Type.TInteger;
+text: Type.TString;
+tick: Type.TInteger;
+}>, Type.TNull]>;
+readonly summary: "The board post with the city's message number `number`, of a resident or of the city; null when no board post has it.";
+};
+readonly couldRead: {
+readonly input: Type.TObject<{
+group: Type.TString;
+number: Type.TInteger;
+reader: Type.TString;
+}>;
+readonly kind: "query";
+readonly output: Type.TBoolean;
+readonly summary: "Whether the resident was a member of the group before the post `number`, so it could read it.";
+};
+readonly createCityGroup: {
+readonly input: Type.TObject<{
+members: Type.TArray<Type.TString>;
+name: Type.TString;
+}>;
+readonly kind: "command";
+readonly output: Type.TObject<{
+group: Type.TString;
+}>;
+readonly summary: "Founds a group of the city with the members and writes `group_created` and a `group_membership` per member; each member gets a notice. The city is its founder and treasurer.";
+};
+readonly deliver: {
+readonly input: Type.TObject<{
+from: Type.TString;
+text: Type.TString;
+to: Type.TString;
+}>;
+readonly kind: "command";
+readonly output: Type.TObject<{
+number: Type.TInteger;
+}>;
+readonly summary: "A direct message from someone who is not a resident, a figure of the game say (old `deliver`): delivered always, with no cap and no price, and kept in no record; writes `dm_sent` with the next message number. An unknown resident throws.";
+};
+readonly dmRecords: {
+readonly input: Type.TObject<{}>;
+readonly kind: "query";
+readonly output: Type.TArray<Type.TObject<{
+answered: Type.TBoolean;
+deliveredAfter: Type.TOptional<Type.TInteger>;
+deliveredTick: Type.TOptional<Type.TInteger>;
+from: Type.TString;
+number: Type.TInteger;
+text: Type.TString;
+tick: Type.TInteger;
+to: Type.TString;
+}>>;
+readonly summary: "Lists every direct message that was sent, delivered or not, oldest first, with whether it was answered (old `dmRecords`).";
+};
+readonly dmWindow: {
+readonly input: Type.TObject<{
+resident: Type.TString;
+}>;
+readonly kind: "query";
+readonly output: Type.TUnion<[Type.TObject<{
+from: Type.TInteger;
+limit: Type.TInteger;
+sent: Type.TInteger;
+until: Type.TInteger;
+}>, Type.TNull]>;
+readonly summary: "The resident's window of the cap on direct messages and memos (old `dmWindow`); null when the game sets no cap.";
+};
+readonly group: {
+readonly input: Type.TObject<{
+group: Type.TString;
+}>;
+readonly kind: "query";
+readonly output: Type.TUnion<[Type.TObject<{
+founder: Type.TString;
+id: Type.TString;
+members: Type.TArray<Type.TString>;
+name: Type.TString;
+removed: Type.TBoolean;
+treasurer: Type.TString;
+}>, Type.TNull]>;
+readonly summary: "One group, removed or not: its founder (`CITY` for a group of the city), treasurer and members; null for an unknown id.";
+};
+readonly groupPost: {
+readonly input: Type.TObject<{
+number: Type.TInteger;
+}>;
+readonly kind: "query";
+readonly output: Type.TUnion<[Type.TObject<{
+author: Type.TString;
+group: Type.TString;
+number: Type.TInteger;
+text: Type.TString;
+tick: Type.TInteger;
+}>, Type.TNull]>;
+readonly summary: "The group post with the city's message number `number`, removed groups included; null when no group post has it.";
+};
+readonly notify: {
+readonly input: Type.TObject<{
+author: Type.TString;
+text: Type.TString;
+to: Type.TString;
+}>;
+readonly kind: "command";
+readonly output: Type.TNull;
+readonly summary: "Leaves a private notice for a resident and writes `notice`; the resident reads it at its next activation. An unknown resident throws.";
+};
+readonly pendingDms: {
+readonly input: Type.TObject<{
+resident: Type.TString;
+}>;
+readonly kind: "query";
+readonly output: Type.TInteger;
+readonly summary: "How many direct messages wait in the resident's mailbox (old `pendingDms`); 0 for an id that is no resident.";
+};
+readonly post: {
+readonly input: Type.TObject<{
+author: Type.TString;
+kind: Type.TOptional<Type.TUnion<[Type.TLiteral<"city">, Type.TLiteral<"system">]>>;
+text: Type.TString;
+}>;
+readonly kind: "command";
+readonly output: Type.TObject<{
+postSeq: Type.TInteger;
+}>;
+readonly summary: "Writes a post on the public board and `board_post`. It is no news for residents: only a resident's own post is.";
+};
+readonly postGroupAsCity: {
+readonly input: Type.TObject<{
+group: Type.TString;
+text: Type.TString;
+}>;
+readonly kind: "command";
+readonly output: Type.TNull;
+readonly summary: "Posts as the city in one of its groups and writes `group_post`; free and never cut. A post in any other group is dropped.";
+};
+readonly removeCityGroup: {
+readonly input: Type.TObject<{
+group: Type.TString;
+}>;
+readonly kind: "command";
+readonly output: Type.TNull;
+readonly summary: "Removes a group of the city: its treasury is split among its members (`treasury_settled`), then `group_removed`. Any other group is left as it is.";
+};
+}>, ServiceDefinition<"identity", {
+readonly display: {
+readonly input: Type.TObject<{
+text: Type.TString;
+}>;
+readonly kind: "query";
+readonly output: Type.TString;
+readonly summary: "The text with each resident id replaced by that resident's name, as the residents read it; the text unchanged while nobody has a name (old `presentation.display` of `names`).";
+};
+readonly nameOf: {
+readonly input: Type.TObject<{
+resident: Type.TString;
+}>;
+readonly kind: "query";
+readonly output: Type.TUnion<[Type.TString, Type.TNull]>;
+readonly summary: "The name the resident chose (or was given), or null while it has none; the caller then shows the id (old `nameOf` of `names`).";
+};
+readonly resolve: {
+readonly input: Type.TObject<{
+text: Type.TString;
+}>;
+readonly kind: "query";
+readonly output: Type.TString;
+readonly summary: "The resident id that a name or an id stands for; any other text comes back unchanged (old `resolve` of `names`).";
+};
 }>], Readonly<Record<symbol, never>>>;
 
 // @public
 export const RunFrameOptions: Type.TObject<{
     acts: Type.TArray<Type.TObject<{
+        court: Type.TOptional<Type.TObject<{
+            everyMinutes: Type.TInteger;
+            graceMinutes: Type.TInteger;
+            penalty: Type.TInteger;
+            texts: Type.TObject<{
+                called: Type.TString;
+                fined: Type.TString;
+                kept: Type.TString;
+                summons: Type.TString;
+            }>;
+        }>>;
         fromLevel: Type.TInteger;
         maxMinutes: Type.TOptional<Type.TInteger>;
         title: Type.TString;
@@ -575,6 +902,17 @@ export const RunFrameOptions: Type.TObject<{
 // @public
 export const RunFrameSlice: Type.TObject<{
     braked: Type.TArray<Type.TInteger>;
+    court: Type.TOptional<Type.TObject<{
+        door: Type.TInteger;
+        fromLevel: Type.TInteger;
+        holder: Type.TString;
+        lacking: Type.TArray<Type.TString>;
+        until: Type.TInteger;
+    }>>;
+    nextCourt: Type.TOptional<Type.TArray<Type.TObject<{
+        fromLevel: Type.TInteger;
+        tick: Type.TInteger;
+    }>>>;
     seenPoints: Type.TArray<Type.TObject<{
         agent: Type.TString;
         points: Type.TNumber;
@@ -585,6 +923,8 @@ export const RunFrameSlice: Type.TObject<{
 export interface RunFrameState {
     readonly activated: Set<string>;
     readonly braked: Set<number>;
+    court: CourtSession | undefined;
+    readonly nextCourt: Map<number, number>;
     reason: string | undefined;
     readonly residents: readonly string[];
     readonly seenPoints: Map<string, number>;

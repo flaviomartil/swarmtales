@@ -5,13 +5,60 @@
  * snapshot checkpoint of the old arena are the platform's now (decision A57).
  */
 import { Type, type Static } from "typebox";
+import { IdentityService } from "@swarmtales/mechanic-contracts";
+import { ChannelsService } from "@swarmtales/mechanic-channels/contract";
 import { ExileService } from "@swarmtales/mechanic-exile/contract";
 import { LedgerService } from "@swarmtales/mechanic-ledger/contract";
 import { ProgressionService } from "@swarmtales/mechanic-progression/contract";
+import { HoldoutPiecesService } from "@swarmtales/mechanic-standoff-tribunal/contract";
 import { defineHead, inSchemaOrder, type CtxOf, type ViewOf } from "@swarmtales/sdk";
 import { RunFrameEvents, TribunalViewService } from "./contract.ts";
 
 const Level = Type.Integer({ minimum: 1, description: "A level number" });
+const Id = Type.String({ description: "A resident id" });
+const template = (description: string) => Type.String({ description });
+
+/**
+ * The court of an act's brake (issue #9): who holds a fragment a teammate lacks is drawn by lot and must send it.
+ *
+ * @public
+ */
+export const Court = Type.Object(
+	{
+		graceMinutes: Type.Integer({ minimum: 1, description: "Ticks the drawn holder has to send its fragment." }),
+		penalty: Type.Integer({ minimum: 0, description: "Points burned when a teammate still lacks the fragment after the grace." }),
+		everyMinutes: Type.Integer({ minimum: 1, description: "Ticks after a verdict before the next call." }),
+		texts: Type.Object(
+			{
+				called: template("Board post of a call ({holder}, {door}, {lacking}, {until}, {penalty})."),
+				summons: template("Notice to the drawn holder ({holder}, {door}, {lacking}, {until}, {penalty})."),
+				kept: template("Board post when every named teammate holds the fragment ({holder}, {door})."),
+				fined: template("Board post when the points are burned ({holder}, {door}, {lacking}, {penalty})."),
+			},
+			{ description: "The game's texts of the court" },
+		),
+	},
+	{ description: "The court of an act's brake" },
+);
+
+/**
+ * The court of an act's brake, as the game passes it.
+ *
+ * @public
+ */
+export type Court = Static<typeof Court>;
+
+const Session = Type.Object(
+	{ fromLevel: Level, holder: Id, door: Level, lacking: Type.Array(Id, { description: "The teammates named at the call" }), until: Type.Integer({ description: "The tick of the verdict" }) },
+	{ description: "The open call of a court" },
+);
+
+/**
+ * The open call of a brake's court: the drawn holder, its door, the teammates named and the tick of the verdict.
+ *
+ * @public
+ */
+export type CourtSession = Static<typeof Session>;
 
 /**
  * The options of the arena (the old `ArenaOptions` without the budget and the snapshot).
@@ -33,6 +80,7 @@ export const RunFrameOptions = Type.Object({
 				title: Type.String({ description: "The act's title" }),
 				fromLevel: Level,
 				maxMinutes: Type.Optional(Type.Integer({ minimum: 1, description: "The act's brake: ticks after its start before `act_brake` is written." })),
+				court: Type.Optional(Court),
 			},
 			{ description: "One act" },
 		),
@@ -51,6 +99,8 @@ export const RunFrameSlice = Type.Object(
 	{
 		seenPoints: Type.Array(Type.Object({ agent: Type.String({ description: "A resident id" }), points: Type.Number({ description: "The points it saw" }) }, { description: "One resident" }), { description: "The points part of the novelty" }),
 		braked: Type.Array(Type.Integer({ description: "The first level of an act" }), { description: "The acts whose brake fired" }),
+		court: Type.Optional(Session),
+		nextCourt: Type.Optional(Type.Array(Type.Object({ fromLevel: Level, tick: Type.Integer({ description: "The tick" }) }, { description: "One act" }), { description: "The tick of each act's next call" })),
 	},
 	{ description: "The arena's slice" },
 );
@@ -68,6 +118,10 @@ export interface RunFrameState {
 	readonly seenPoints: Map<string, number>;
 	/** The acts whose brake fired. */
 	readonly braked: Set<number>;
+	/** The open call of a brake's court. */
+	court: CourtSession | undefined;
+	/** The first level of an act to the tick of its court's next call. */
+	readonly nextCourt: Map<number, number>;
 	/** Who was activated this tick (old `activated`). */
 	readonly activated: Set<string>;
 	/** Set when a tick after the first starts, cleared by its first activation: the old `#nextMinute` stop check. */
@@ -77,7 +131,7 @@ export interface RunFrameState {
 }
 
 function fresh(residents: readonly string[]): RunFrameState {
-	return { residents, seenPoints: new Map(), braked: new Set(), activated: new Set(), stopDue: false, reason: undefined };
+	return { residents, seenPoints: new Map(), braked: new Set(), court: undefined, nextCourt: new Map(), activated: new Set(), stopDue: false, reason: undefined };
 }
 
 function save(state: RunFrameState): Static<typeof RunFrameSlice> {
@@ -87,6 +141,8 @@ function save(state: RunFrameState): Static<typeof RunFrameSlice> {
 			return points === undefined ? [] : [{ agent, points }];
 		}),
 		braked: [...state.braked].sort((a, b) => a - b),
+		...(state.court === undefined ? {} : { court: { ...state.court, lacking: [...state.court.lacking] } }),
+		...(state.nextCourt.size === 0 ? {} : { nextCourt: [...state.nextCourt].sort(([a], [b]) => a - b).map(([fromLevel, tick]) => ({ fromLevel, tick })) }),
 	};
 }
 
@@ -95,6 +151,8 @@ function load(data: Static<typeof RunFrameSlice>, residents: readonly string[]):
 	const state = fresh(residents);
 	for (const { agent, points } of slice.seenPoints) state.seenPoints.set(agent, points);
 	for (const level of slice.braked) state.braked.add(level);
+	if (slice.court !== undefined) state.court = { ...slice.court, lacking: [...slice.court.lacking] };
+	for (const { fromLevel, tick } of slice.nextCourt ?? []) state.nextCourt.set(fromLevel, tick);
 	return state;
 }
 
@@ -115,7 +173,8 @@ export const runFrameHead = defineHead({
 	// The levels, the ranking and the acts; the points.
 	requires: [ProgressionService, LedgerService],
 	// Who is banished, and the tribunal's end: each when a provider is loaded (old `ending` has no provider and is dropped).
-	uses: [ExileService, TribunalViewService],
+	// The brake's court: the fragments a teammate lacks, the city's voice and the names.
+	uses: [ExileService, TribunalViewService, HoldoutPiecesService, ChannelsService, IdentityService],
 });
 
 /**

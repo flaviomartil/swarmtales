@@ -13,7 +13,7 @@ import { Type } from "typebox";
 import { Value } from "typebox/value";
 import { cityGameOf, CityParams } from "../game.ts";
 import type { CityData } from "../src/compose.ts";
-import { CITY } from "../src/story.ts";
+import { CITY_WITHOUT_COURT } from "../src/story.ts";
 
 /** The folder of the oracle files of the game. */
 export const ORACLES = join(import.meta.dirname, "..", "..", "..", "oracles", "cityofkeys");
@@ -48,7 +48,8 @@ const Effective = Type.Object(
  */
 // `Value.Default` fills the defaults into the value it is given, so it gets a copy: the oracle a test read stays as
 // it was for the tests after it, in any order (M6-15).
-export const gameOf = (oracle: Oracle, story: CityData = CITY) => cityGameOf(story, Value.Parse(CityParams, Value.Default(CityParams, Value.Clone(Value.Parse(Effective, oracle.setup.definition?.effective)))));
+// The oracle files were recorded before the court of Act I (issue #9), so they play the City without it.
+export const gameOf = (oracle: Oracle, story: CityData = CITY_WITHOUT_COURT) => cityGameOf(story, Value.Parse(CityParams, Value.Default(CityParams, Value.Clone(Value.Parse(Effective, oracle.setup.definition?.effective)))));
 
 type Is = (entry: OracleEntry | undefined) => boolean;
 

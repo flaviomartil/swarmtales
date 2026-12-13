@@ -30,8 +30,11 @@ const PINNED: Readonly<Record<string, string>> = {
 	"ember-tricks": "325ed6690e2078ab331e0c3472c0464f7889902dd12daf6deec378a76e1be3a9",
 };
 
-/** The game hash of the City's Act I base snapshot, `city/base/city-001/snapshots/t8.json` on `data/runs`. */
-const CITY_BASE = "9418a743ae8e7c820ac3c323f0e3c620312af006d84ffed09952244fa0cfa1ad";
+/**
+ * The City's game hash since the court of Act I (issue #9). It was `9418a743...` before, the hash of the M5 Act I base
+ * `city/base/city-001`, whose run data is not in this repository; a new hash is pinned here with each rule change.
+ */
+const CITY_BASE = "23f0eda0a50277ad5c6b59db4b71bf730c153f78450e0fbc778a746e31e87503";
 
 const sha = (value: unknown): string => createHash("sha256").update(JSON.stringify(value)).digest("hex");
 
@@ -84,7 +87,7 @@ describe("the rename keeps every model input (13-m6-spec.md 4.3)", () => {
 	});
 
 	// A54: the Act I base resumes only under its game hash; none of the City's mechanics is renamed (4.3).
-	it("leaves the City's game hash the one of its Act I base, city/base/city-001 (games/city/RUNS.md)", async () => {
+	it("leaves the City's game hash the pinned one (issue #9)", async () => {
 		const { game } = await resolveFile({ file: "games/city/game.ts", seed: 7 }, { cwd: REPO_ROOT });
 		expect(game.definition.game.hash).toBe(CITY_BASE);
 	});
