@@ -1,12 +1,13 @@
 // SPDX-License-Identifier: LicenseRef-SUL-1.0
 /**
- * `pnpm release:check [<version>] [--branch <name>] [--no-build]`: the check of a release candidate (`13-m6-spec.md`
+ * `pnpm release:check [<version>] [--branch <name>] [--no-build] [--no-scan]`: the check of a release candidate (`13-m6-spec.md`
  * 6.3, issue M6-21). It builds the workspace, packs every package of the published list into a temporary folder,
  * runs the content check of 6.2 on each tarball (`tarball.ts`) and `swt scan` over all of them, checks the published
  * list and its version lines (the gate `release-list.test.ts`, and the platform's at `<version>` when given), that
  * `THIRD-PARTY-LICENSES.md` is fresh, that the tree is clean and that the head is on the line of work (`develop`, A5), and prints
  * the owner's publish commands in dependency order.
- * It publishes nothing: the publish is the owner's (O12). Exits 1 on a problem.
+ * `--no-scan` leaves the scan out, for a machine that holds no key, such as the runner of the workflow `release`
+ * (issue #10); the owner's own run scans. It publishes nothing: the publish is the owner's (O12). Exits 1 on a problem.
  */
 import { spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
@@ -87,10 +88,24 @@ export function packAndCheck(root: string, packages: readonly ListedPackage[], s
 		}
 		const outcome = scan(join(temp, "unpacked"));
 		if (outcome.clean !== true) problems.push(outcome.clean === null ? "`swt scan` scanned nothing: no key variable is set" : "`swt scan` found a held key value in a tarball");
-		return { lines: [`packed ${String(packages.length)} packages, ${String(files)} files; swt scan: ${outcome.clean === true ? "clean" : "not clean"}`], problems };
+		return { lines: [`packed ${String(packages.length)} packages, ${String(files)} files; swt scan: ${scanWord(outcome)}`], problems };
 	} finally {
 		rmSync(temp, { recursive: true, force: true });
 	}
+}
+
+/** The scan of `--no-scan`: nothing is looked through, and the scan line says so. */
+export const SKIPPED_SCAN: Scanner = () => ({ clean: true, files: -1 });
+
+/**
+ * The scan part of the line of {@link packAndCheck}.
+ *
+ * @param outcome - What the scan found.
+ * @returns `clean`, `not clean`, or `skipped (--no-scan)` for {@link SKIPPED_SCAN}.
+ */
+export function scanWord(outcome: { readonly clean: boolean | null; readonly files: number }): string {
+	if (outcome.files < 0) return "skipped (--no-scan)";
+	return outcome.clean === true ? "clean" : "not clean";
 }
 
 /** The branch of `--branch`, or the line of work, `develop` (A5). */
@@ -107,7 +122,7 @@ function main(args: readonly string[]): number {
 	if (run("pnpm", ["exec", "vitest", "run", "scripts/gates/release-list.test.ts"], REPO_ROOT) !== undefined) problems.push("the gate of the published list fails: pnpm exec vitest run scripts/gates/release-list.test.ts");
 	if (run(process.execPath, ["scripts/check-licences.ts", "--check"], REPO_ROOT) !== undefined) problems.push("THIRD-PARTY-LICENSES.md is stale or the licence gate fails: run pnpm check:licences");
 	const built = args.includes("--no-build") ? undefined : run("pnpm", ["build"], REPO_ROOT);
-	const packed = packAndCheck(REPO_ROOT, packages, cliScanner(REPO_ROOT));
+	const packed = packAndCheck(REPO_ROOT, packages, args.includes("--no-scan") ? SKIPPED_SCAN : cliScanner(REPO_ROOT));
 	problems.push(...(built === undefined ? [] : [built]), ...packed.problems);
 	for (const problem of problems) console.error(`release:check: ${problem}`);
 	const green = [...publishCommands(packages), `release:check: green on ${branch}; every command above is the owner's (O12)`];

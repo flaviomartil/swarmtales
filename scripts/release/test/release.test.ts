@@ -11,7 +11,7 @@ import { dirname, join } from "node:path";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
 import { listFiles, REPO_ROOT } from "../../lib/files.ts";
-import { CLONE_ONLY, publishCommands } from "../check.ts";
+import { CLONE_ONLY, publishCommands, scanWord, SKIPPED_SCAN } from "../check.ts";
 import { type ListedPackage, publishOrder, versionProblems } from "../list.ts";
 import { type Fetcher, nameState, scopeState } from "../names.ts";
 import { readTarball, tarballProblems } from "../tarball.ts";
@@ -102,6 +102,7 @@ describe("the version lines", () => {
 		expect(versionProblems(packages, "1.0.1")).toEqual(["the platform line is at 1.0.0, not at 1.0.1"]);
 		expect(publishOrder(packages).map((entry) => entry.name)).toEqual(["sdk", "cli", "grid"]);
 		expect(publishCommands(packages)[1]).toBe("pnpm --filter sdk publish --access public");
+		expect([scanWord(SKIPPED_SCAN("x")), scanWord({ clean: true, files: 3 }), scanWord({ clean: null, files: 0 })]).toEqual(["skipped (--no-scan)", "clean", "not clean"]);
 	});
 
 	it("writes both lines into the listed packages and CITATION.cff", () => {

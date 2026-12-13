@@ -1,12 +1,13 @@
 # SPDX-License-Identifier: LicenseRef-SUL-1.0
 # Publishes the listed packages of the release (scripts/release/packages.json, A123) to npm, with provenance (issue #10,
 # O12 in docs/RELEASE.md, step 7). Started by hand from `main` only; each real publish is the owner's go. With the
-# input `publish` false (the default) it is a dry run: `pnpm release:check` (build, tarball checks, scan) and then
+# input `publish` false (the default) it is a dry run: `pnpm release:check` (build, tarball checks) and then
 # `publish --dry-run` of every package. With `publish` true it publishes in dependency order; a version already on the
 # registry is skipped, so a failed run can be started again; one failed package does not stop the others, and the job
 # fails at the end naming them. The token is the repository secret NPM_TOKEN (a granular token of the scope
 # @swarmtales); it reaches npm only through the .npmrc that setup-node writes outside the work tree and is never printed.
-# Actions are pinned by commit; the licence gate checks that (scripts/licences/allowlist.ts).
+# The runner holds no model key, so the key scan of the tarballs is left out here (`--no-scan`); the owner's local
+# `pnpm release:check` scans. Actions are pinned by commit; the licence gate checks that (scripts/licences/allowlist.ts).
 name: release
 
 on:
@@ -45,8 +46,10 @@ jobs:
           registry-url: https://registry.npmjs.org
       - name: Install
         run: pnpm install --frozen-lockfile
-      - name: Release check (build, pack, tarball checks, scan)
-        run: pnpm -s release:check --branch HEAD | tee "$RUNNER_TEMP/release-check.txt"
+      - name: Release check (build, pack, tarball checks)
+        run: |
+          set -o pipefail
+          pnpm -s release:check --branch HEAD --no-scan | tee "$RUNNER_TEMP/release-check.txt"
       - name: Publish in dependency order
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
