@@ -24,6 +24,7 @@ Every run plays from a clean clone (`git status --porcelain` prints nothing), so
 | 9 | City, Act I, seed 7: the base of run 10 | `swt run games/city/game.ts --seed 7 $H --thinking medium $GM --pause-on progression.act_ended --budget 0.20 $L --purpose exploratory --out $RUNS/city/viewer-base` | 0.20 | 0.07 |
 | 9b | City, Act I, seed 11: a second base, played because run 9 did not reach the end of Act I (added after run 9, see below) | as 9 with `--seed 11` | 0.20 | 0.07 |
 | 9c | City, Act I, seed 13: a third base, after the freeze of 9 and 9b was read (P505); `--snapshot-at 12,24` so that a frozen base stays resumable | as 9 with `--seed 13 --snapshot-at 12,24` | 0.20 | 0.07 |
+| 11 | City, Act I with the court of issue #9, seed 7 (the seed that froze in run 9): its live check | as 9 at the head of issue #9, with `--snapshot-at 12,24` | 0.20 | 0.07 to 0.20 |
 | 10 | City, Act II from the base to its end | `swt resume $RUNS/city/viewer-base/<base> --game games/city/game.ts $H --thinking medium $GM --budget 0.80 $L --purpose exploratory --out $RUNS/city/viewer` | 0.80 | 0.35 |
 
 Caps 3.53 USD in all, under the ledger's 4; expected about 1.5. Runs 1 to 6 may run side by side; 7, 8 and 9 to 10
