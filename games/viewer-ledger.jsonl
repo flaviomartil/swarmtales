@@ -23,3 +23,5 @@
 {"run":"exploratory/city-003","id":"7b1ba9ec-a1bc-4268-99c7-1a3103c6c988","costUsd":0.07147519999999999,"at":"2026-12-13T11:33:45.502Z"}
 {"run":"exploratory/city-001","id":"dd768a79-8b68-4016-8f7d-86e600dbcc87","reservedUsd":0.8,"base":"city-003","at":"2026-12-13T11:36:41.405Z"}
 {"run":"exploratory/city-001","id":"dd768a79-8b68-4016-8f7d-86e600dbcc87","costUsd":0.5315970750000001,"at":"2026-12-13T11:55:20.674Z"}
+{"run":"exploratory/city-001","id":"b10138b4-cd01-4883-9af6-86899d732003","reservedUsd":0.2,"at":"2026-12-13T12:11:24.357Z"}
+{"run":"exploratory/city-001","id":"b10138b4-cd01-4883-9af6-86899d732003","costUsd":0.06034759000000001,"at":"2026-12-13T12:16:29.333Z"}
