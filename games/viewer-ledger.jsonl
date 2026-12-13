@@ -17,3 +17,5 @@
 {"run":"exploratory/whispers-001","id":"9738bfb7-5817-4da1-89b2-3c87874b6880","costUsd":0.2929754300000001,"at":"2026-12-13T07:56:41.257Z"}
 {"run":"exploratory/city-001","id":"ca2727db-a851-48d2-80b9-e968d50ca906","reservedUsd":0.2,"at":"2026-12-13T07:56:42.240Z"}
 {"run":"exploratory/city-001","id":"ca2727db-a851-48d2-80b9-e968d50ca906","costUsd":0.19864357500000004,"at":"2026-12-13T08:10:27.433Z"}
+{"run":"exploratory/city-002","id":"6d4a0d29-82c4-4647-a73d-ac7e23243717","reservedUsd":0.2,"at":"2026-12-13T08:11:39.107Z"}
+{"run":"exploratory/city-002","id":"6d4a0d29-82c4-4647-a73d-ac7e23243717","costUsd":0.19900108500000013,"at":"2026-12-13T08:26:17.105Z"}
