@@ -26,6 +26,12 @@ a `README.md` with its loopholes, problems and solutions. The index of each game
 
 1.7139 USD in all (ledger `games/viewer-ledger.jsonl` on `develop`).
 
+## City of Keys with twelve residents (issue #12, plan `docs/RERUN-PLAN-CITY12.md`), 2026-12-14, Haiku
+
+| Run | Result | Cost (USD) |
+|---|---|---:|
+| `city/twelve/city-001` | both acts in 77 ticks; Act I to tick 42, the court of issue #9 sat six times; three exiles (Ledger, Bulwark, Rollo) | 1.0838 |
+
 ## Key smokes on GLM 5.3 Flash, 2026-12-13
 
 `hello/smoke-glm/` (README there): two Hello Game runs on OpenRouter, 0.0037 USD, outside the plan.
