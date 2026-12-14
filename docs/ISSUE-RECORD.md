@@ -549,6 +549,7 @@ row of M4: a builder's branch is removed after the merge, so its first commit is
 | 438 | #10 | release: publish the listed packages to npm from a workflow, owner commands with `--filter` | after 1.0 | the squash commit of #10 | 19:35 | not recorded | - | 0.6 | not recorded | +80 -5 | 0 | 2 | 78 | one session of the project thread; no model run; a dry run of all 55 listed packages passed locally; the real publish waits on the owner's go (O12) |
 | 439 | #10 | release workflow: `--no-scan` on the runner (no key held there), pipefail on the check step | after 1.0 | the fix commit of #10 | 19:50 | not recorded | - | 0.2 | not recorded | +25 -6 | 0 | 1 | 24 | same session; the first dry run on GitHub stopped because `swt scan` had no key to look for and the pipe hid the exit code |
 | 440 | #11 | market: a price feed per step and paper portfolios against buy-and-hold | after 1.0 | the squash commit of #11 | 20:05 | not recorded | - | 0.6 | not recorded | +1300 -3 | 520 | 300 | 90 | one builder session of the project thread and one challenger subagent (80169 tokens); no model run; 452 hand-written code lines, over the 400 of the issue rule (decision A163) |
+| 441 | #12 | city: twelve residents allowed, and one live run of both acts with them | after 1.0 | `3a15206` | 14:07 | not recorded | - | 1.4 | not recorded | +43 -7 | 7 | 4 | 32 | one session of the project thread; cold `pnpm check` green in 457.9 s, peak 4319 MB; live spend 1.0838 USD (`games/city12-ledger.jsonl`), run `city/twelve/city-001` on `data/runs` (`9972c4a`) |
 
 ## Sessions without a row
 
