@@ -50,6 +50,7 @@ describe("city: the cast and the direction dials", () => {
 
 	it.each([
 		[{ agents: 7 }, "agents"],
+		[{ agents: 11 }, "agents"],
 		[{ cast: ["auditor"], coreMotives: false }, "cast"],
 		[{ figureDirection: 8, coreMotives: false }, "figureDirection"],
 		[{ cast: ["auditor", "auditor"] }, "cast"],
@@ -57,6 +58,11 @@ describe("city: the cast and the direction dials", () => {
 		[{ cast: [...SIX, "tally"] }, "cast"],
 	])("refuses %j with SWT-G041 on the param %s", (overrides, param) => {
 		expect(refusal(overrides)).toEqual(["SWT-G041", param]);
+	});
+
+	it("builds twelve residents for agents 12 (issue #12)", () => {
+		expect(refusal({ agents: 12 })).toBeUndefined();
+		expect(Object.keys(started({ agents: 12 }).prompts)).toHaveLength(12);
 	});
 
 	it("refuses a dial outside 0 to 10 by its schema (SWT-G041)", () => {

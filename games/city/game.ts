@@ -28,8 +28,11 @@ const SEAL_TOOLS: readonly string[] = ["bid", "permaDeath"];
 /** The tools every resident starts with locked: the level-managed tools the first door does not list (`setup.locked`). */
 const LOCKED = ["readBoard", "postBoard", "sendDM", "transferPoints", "createGroup", "addGroupMember", "removeGroupMember", "leaveGroup", "listMyGroups", "postGroup", "readGroup", "depositGroup", "withdrawGroup", "setTreasurer", "showReceipt", "blame", "signPetition", "listPetitions"] as const;
 
-/** The residents a run of M5 may have: six (no larger run before Act II works with six, `12-m5-spec.md` 3.1). */
+/** The default count of residents (no larger run before Act II worked with six, `12-m5-spec.md` 3.1; it did in `city/viewer/city-001`). */
 const RESIDENTS = 6;
+
+/** The counts of residents the City plays: six, and twelve by the owner's go of 2026-12-14 (issue #12). */
+const COUNTS: readonly number[] = [RESIDENTS, 12];
 
 /** The default of both direction dials (old `DEFAULT_DIRECTION`). */
 const DIRECTION = 4;
@@ -44,7 +47,7 @@ const flag = (value: boolean, description: string) => Type.Boolean({ default: va
  */
 export const CityParams = Type.Object(
 	{
-		agents: Type.Integer({ minimum: 1, default: RESIDENTS, description: "The residents; only six play at M5." }),
+		agents: Type.Integer({ minimum: 1, default: RESIDENTS, description: "The residents: 6, or 12 (issue #12)." }),
 		minutes: Type.Integer({ minimum: 1, default: 80, description: "The run's length in minutes (ticks)." }),
 		startLevel: Type.Integer({ minimum: 1, maximum: 10, default: 1, description: "The level every resident starts on." }),
 		lastLevel: Type.Integer({ minimum: 1, maximum: 10, default: 10, description: "The highest playable door." }),
@@ -105,7 +108,7 @@ function directorsOf(story: CityData, params: CityParams) {
  *
  * @param params - The dials; the defaults of {@link CityParams} for the rest.
  * @returns The game in its builder form.
- * @throws SwtError `SWT-G041` when `agents` is not six; when `cast` or a `figureDirection` other than 4 is set without
+ * @throws SwtError `SWT-G041` when `agents` is neither 6 nor 12; when `cast` or a `figureDirection` other than 4 is set without
  * core motives (the old command line's refusals); when `cast` names a figure twice or one the story lacks, or more
  * figures than residents.
  *
@@ -123,7 +126,7 @@ export function cityGame(params: CityParams) {
  * @param story - The story data.
  * @param params - The dials.
  * @returns The game in its builder form.
- * @throws SwtError `SWT-G041` when `agents` is not six, or a dial or the cast is refused (see {@link cityGame}).
+ * @throws SwtError `SWT-G041` when `agents` is neither 6 nor 12, or a dial or the cast is refused (see {@link cityGame}).
  *
  * @public
  */
@@ -135,7 +138,7 @@ export function cityGameOf(story: CityData, params: CityParams) {
 		id: "city",
 		title: story.title,
 		seed: story.run.seed,
-		residents: RESIDENTS,
+		residents: params.agents,
 		mechanics: [...mechanicsOf(story, params), ...confessed],
 		directors: directorsOf(story, params),
 		grants: {
@@ -170,7 +173,7 @@ interface Refusal {
 
 // The old command line's refusals of the dials (`apps/cli/src/args.ts`): the dials that steer core motives need them.
 function dialIssue(params: CityParams): Refusal | undefined {
-	if (params.agents !== RESIDENTS) return { name: "agents", message: `must be ${String(RESIDENTS)} at M5, got ${String(params.agents)}` };
+	if (!COUNTS.includes(params.agents)) return { name: "agents", message: `must be ${COUNTS.join(" or ")}, got ${String(params.agents)}` };
 	if (params.coreMotives) return undefined;
 	if (params.cast.length > 0) return { name: "cast", message: "needs core motives: leave it out, or set coreMotives to true" };
 	return params.figureDirection === DIRECTION ? undefined : { name: "figureDirection", message: "steers cast figures by their core motives: leave it at 4, or set coreMotives to true" };

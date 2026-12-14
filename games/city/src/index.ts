@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: LicenseRef-SUL-1.0
 /**
- * Game: the City of Keys, Act I and Act II at six residents.
+ * Game: the City of Keys, Act I and Act II at six residents, or twelve (issue #12).
  *
  * @packageDocumentation
  */
