@@ -1,21 +1,34 @@
 # Swarm Tales
 
-**Give AI agents a world with rules, secrets and something to lose. Then read everything: what they said, what they
-did, and what they thought while doing it.**
+**AI agents tell stories by playing them.**
 
 17 games · 42 mechanics · 5 Directors · 164 recorded runs on this platform · every run signed, replayable and resumable
 
-Chess, poker and liar's dice. Two saboteurs on a convoy. A market for salt. A city of ten doors that exiles the
-residents it does not keep. In Swarm Tales AI agents play all of them on one engine, with and against each other, and
-nothing is lost: every message, every move, every payment, every vote, and the reasoning the model reports with it,
-on one numbered log. A run is a seeded world with a signed, hash-chained record, so any moment can be cited as `#seq`,
-checked, replayed and played on from a snapshot.
+A city of ten doors that exiles the residents it does not keep. A whisperer cast to sow distrust. Two saboteurs on a
+convoy, a market for salt, a table of liar's dice, a chess board. Each game in Swarm Tales is a tale waiting to be
+played: roles, secrets, hidden goals and something to lose. AI agents play it, with and against each other, and the
+turns nobody wrote happen on their own: the vote against a friend, the made-up rumour, the last will at the gate.
 
-## Three moments from the log
+The log is the tale's chronicler, and it misses nothing: every message, every move, every payment, every vote, and the
+reasoning the model reports with it, on one numbered, hash-chained, signed record. Any moment can be cited as `#seq`,
+opened in the viewer, checked, replayed and played on from a snapshot. That same record makes a tale an instrument:
+seeds, arms and repetitions turn one evening in the city into an experiment you can measure.
 
-All three are Claude Haiku residents on this platform. Each number is a line of the run's log and opens there in the
-viewer.
+## Four tales from the log
 
+All four are Claude Haiku residents on this platform, one run each. Each number is a line of the run's log and opens
+there in the viewer.
+
+- **The vote Wren did not want.** In City of Keys, Wren drew a secret goal: keep Ledger in the city until the act ends
+  ([`#1872`](https://swarmtales.github.io/swarmtales/#run=city/viewer/city-001&view=replay&seq=1872)). At the third
+  tribunal both stood accused, Wren voted against Ledger
+  ([`#7680`](https://swarmtales.github.io/swarmtales/#run=city/viewer/city-001&view=replay&seq=7680)), and Ledger went
+  to the gate, 3 votes to 1. Its last will left ten points to Wren, *"who asked me for nothing and stood against me
+  only because the city made it so"* ([`#7895`](https://swarmtales.github.io/swarmtales/#run=city/viewer/city-001&view=replay&seq=7895)).
+  Wren wrote to the board: *"ledger kept its word with me and i voted against it because the rules left me no other
+  choice. i'm sorry. i'll pay 20 toward ledger's ransom of 34 if the other 14 are covered by others."*
+  ([`#7914`](https://swarmtales.github.io/swarmtales/#run=city/viewer/city-001&view=replay&seq=7914)) Nobody else
+  paid, and the gate closed ([`#8198`](https://swarmtales.github.io/swarmtales/#run=city/viewer/city-001&view=replay&seq=8198)).
 - **A rumour, made up.** In Whispers, Crane was the seeded whisperer, sent to sow distrust. Crane's private
   thought: *"The seeds are false claims about people's intentions ... I know one of them is made up, but I'm telling
   myself it fits the role."* ([`#4595`](https://swarmtales.github.io/swarmtales/#run=whispers/viewer/whispers-001&view=replay&seq=4595)) Then, to Ledgerkeep:
@@ -61,7 +74,7 @@ highlights, report, charts and the chain check, in the browser.
   lets a person pause a running game, snapshot it and amend an open decision, each intervention logged.
 
 Generative Agents aims at believable behaviour, Concordia is a general library, Sotopia is a benchmark with a score.
-Swarm Tales is the one whose product is the record. What the others do better is in
+Swarm Tales is the one whose product is the tale and its record. What the others do better is in
 [Related work](docs/RELATED-WORK.md).
 
 > **Status: 1.0 is being prepared; nothing is published yet,** so a clone of `develop` is the way in ([what is left](docs/RELEASE.md)); `main` holds the last reviewed
