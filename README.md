@@ -87,7 +87,7 @@ Each lesson cost at least one run. The full list is the design checklist in
 ## What you can ask with it
 
 - **Does a written lesson change the next game?** Thirteen games switch a strategy brain on or off per run. In Econ
-  Lab it lowered cooperation by 0.77.
+  Lab it lowered cooperation by 0.77 (measured in the previous repository, see below).
 - **Does a number at the moment of the decision help?** Legal moves and threats in chess, odds in Hold'em, open
   quarries in Quarry: each is one param.
 - **Is a team of three better than one seat?** Morris and tic-tac-toe play teams that must agree on each move, scored
@@ -154,17 +154,20 @@ result grid.tally: {"X":1,"O":0,"draw":0}
 and writes the run folder with the signed, hash-chained log. With `--budget 0.01` in place of `--fake` Haiku plays it
 live (keys below); its recorded runs cost about 0.002 USD ([runs](games/hello/RUNS.md), [one in the viewer](https://swarmtales.github.io/swarmtales/#run=hello/viewer/hello-game-001&view=replay)).
 
-## What we found (2026-11-15)
+## What we found (2026-11-15, previous repository)
 
-Four effects of the old platform were measured again on this one, 12 seeds each ([`docs/M2-GATE.md`](docs/M2-GATE.md),
-[`docs/M4-GATE.md`](docs/M4-GATE.md)). Intervals, caveats and every other result: [`docs/FINDINGS.md`](docs/FINDINGS.md).
+Four effects of the old platform were measured again with this platform's code, 12 seeds each ([`docs/M2-GATE.md`](docs/M2-GATE.md),
+[`docs/M4-GATE.md`](docs/M4-GATE.md)). **These series ran in the previous repository, and their run data did not move
+here with it**, so they cannot be opened or replayed from this one yet; they will be run again here. The runs of this repository are on the branch
+[`data/runs`](https://github.com/swarmtales/swarmtales/tree/data/runs). Intervals, caveats
+and every other result: [`docs/FINDINGS.md`](docs/FINDINGS.md).
 
 - **Memory made agents meaner.** Seats that wrote a lesson after the shared-fund game cooperated far less in the
   dilemma that followed: -0.771 (n 12 per arm, SE 0.084); old platform -0.40. Without the written lesson, 9 of 12
-  tables locked at full cooperation. [Series](https://github.com/swarmtales/swarmtales/tree/data/runs/econ-lab/econ-lab-brain)
-- **Open quarries raise the table's points:** +84.5 (n 12 pairs, SE 22.0); old platform +77. [Series](https://github.com/swarmtales/swarmtales/tree/data/runs/quarry/quarry-open-quarries)
-- **A team brain raises recall in Lanterns:** +0.058 (n 12 pairs, SE 0.022); old +0.08. [Series](https://github.com/swarmtales/swarmtales/tree/data/runs/lanterns/lanterns-team-brain)
-- **Private notes before a Harbor Lights game:** +1.58 points (n 12 pairs, SE 1.37); old +3.2, size not reproduced. [Series](https://github.com/swarmtales/swarmtales/tree/data/runs/harbor-lights/harbor-lights-private-notes)
+  tables locked at full cooperation.
+- **Open quarries raise the table's points:** +84.5 (n 12 pairs, SE 22.0); old platform +77.
+- **A team brain raises recall in Lanterns:** +0.058 (n 12 pairs, SE 0.022); old +0.08.
+- **Private notes before a Harbor Lights game:** +1.58 points (n 12 pairs, SE 1.37); old +3.2, size not reproduced.
 
 ## The games
 
