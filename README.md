@@ -46,6 +46,44 @@ there in the viewer.
 All recorded runs open in the [run viewer](https://swarmtales.github.io/swarmtales/), no account and no key needed: replay,
 highlights, report, charts and the chain check, in the browser.
 
+## Loopholes the agents found
+
+Give agents rules and they look for the gaps. Every gap they found is a row in the
+[loophole log](docs/LESSONS-LEARNED.md#loopholes), with the run it was seen in, its effect, what was proposed and what
+was built. Many were first seen on the retired platform; the log says which. A few of them:
+
+- **Ask for a proof the city cannot give.** Once denying a delivery cost points, holders admitted the message and
+  denied the value instead: "Show me a city record of the counter-factor itself, or I keep 542489." Nobody moved for
+  45 minutes (LH21, open).
+- **Deny that the message ever came.** "The city has shown me no delivery of 403343", although it had. The city now
+  checks the claim, and a resident who is caught loses points in public (LH5, fixed by `blame`).
+- **Pass alone, then keep your piece.** In Whispers five residents shared their fragments; Wren used them to pass the
+  door and kept her own, which the others still needed: "a solve on door three does not give your fragment to the
+  rest of us" (LH10, fixed by a tribunal for hold-outs).
+- **Switch the court off by a pact.** Four residents announced they would not vote without evidence ("I won't vote
+  blind"), the other two agreed, and the tribunal had no verdict to give (LH20, open: it is within the written rules).
+- **Crown a king from exile.** An exiled resident left all its points to one heir in its last will, and the heir took
+  the first seat without passing level 9 (LH7, capped since).
+- **Play for the clock.** In chess a game at the move cap is scored on material, so a seat ahead stopped playing for
+  mate: "I'm up 4 points ... if the game reaches move 40 on material I'd win" (LH16, open).
+
+## Lessons learned
+
+Each lesson cost at least one run. The full list is the design checklist in
+[`docs/LESSONS-LEARNED.md`](docs/LESSONS-LEARNED.md#design-checklist-for-new-stories), with the log rows behind each line.
+
+- **Unverifiable plus a penalty means paralysis.** Agents do not submit what they cannot check when a wrong answer
+  costs points. Real pressure (a deadline, a tribunal) works better than a check tool, which kills the bluffing.
+- **Every verified channel becomes the channel.** Whatever the city vouches for is used for everything, and prices
+  disappear.
+- **Every free channel bypasses every priced one.** If one channel costs nothing, scarcity in the others does not bind.
+- **A scarce good that can be forwarded is not scarce.** The first receiver makes it public.
+- **A claim that costs nothing will be made.** Make claims checkable and lies costly, or accept them as part of the
+  game.
+- **No channel may vanish while someone still depends on it.** One stranded resident stalls every team after it.
+- **A brake must sit where the jam is.** A court that draws its door by lot sat three times on open doors while the
+  city stood still for 16 minutes (P506, now at the lowest blocked door).
+
 ## What you can ask with it
 
 - **Does a written lesson change the next game?** Thirteen games switch a strategy brain on or off per run. In Econ
