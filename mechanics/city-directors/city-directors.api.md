@@ -73,6 +73,9 @@ export interface ConfessorSight {
 export function conversationKey(statement: Statement): string | undefined;
 
 // @public
+export const DEFAULT_DIRECTION = 4;
+
+// @public
 export function defineConfessor(sight?: ConfessorSight): DirectorDefinition;
 
 // @public
@@ -82,10 +85,19 @@ export function defineGamemaker(sight?: GamemakerSight): DirectorDefinition;
 export const DIRECTION_LEVELS: readonly [0, 4, 6, 8, 10];
 
 // @public
+export function directionDial(description: string): TInteger;
+
+// @public
 export type DirectionLevel = (typeof DIRECTION_LEVELS)[number];
 
 // @public
+export function directionLevelOf(dial: number): DirectionLevel;
+
+// @public
 export type Figure = Static<typeof FigureSchema>;
+
+// @public
+export const FIGURE_ALONE = 6;
 
 // @public
 export const FigureSchema: Type.TObject<{
@@ -106,6 +118,9 @@ export function fillTemplate(template: string, values: Readonly<Record<string, s
 
 // @public
 export function firingLines(firings: readonly Firing[], guard: SecretGuard): readonly string[];
+
+// @public
+export const FULL_DIRECTION = 10;
 
 // @public
 export const gamemaker: DirectorDefinition;

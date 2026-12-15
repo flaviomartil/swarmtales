@@ -5,6 +5,7 @@
  * `mechanicsOf`, R2-D17). What the recut moved (the hand-over guard of `puzzles`, the note checks of `whispers`,
  * `motives` and `puzzles`) gets its options here too.
  */
+import { FULL_DIRECTION } from "@swarmtales/city-directors";
 import { runFrame } from "@swarmtales/mechanic-arena";
 import { cast } from "@swarmtales/mechanic-cast";
 import { channels } from "@swarmtales/mechanic-channels";
@@ -54,9 +55,6 @@ export interface Dials {
 	/** How strongly the gamemaker steers, 0 to 10. */
 	readonly gmDirection: number;
 }
-
-/** From this direction residents may refuse the gamemaker's orders (old `FULL_DIRECTION`). */
-const FULL_DIRECTION = 10;
 
 /** The tools of a Director's note whose text the owners of the city's facts check (decisions A78, A81). */
 export const NOTE_TOOLS = ["notify", "boardNote", "callTribunal", "announceTribunal", "permaDeath"];

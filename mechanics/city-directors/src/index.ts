@@ -25,6 +25,7 @@ export { budgetLine, gamemakerOptions, GamemakerOptionsSchema, notesUsed, type G
 export { FigureSchema, type Figure } from "./gamemaker/report/characters.ts";
 export { gamemakerSituation, type GamemakerNote, type LookParts } from "./gamemaker/report/situation.ts";
 export { type ResidentTrack } from "./gamemaker/report/progression.ts";
+export { DEFAULT_DIRECTION, directionDial, directionLevelOf, FIGURE_ALONE, FULL_DIRECTION } from "./dials.ts";
 export { DIRECTION_LEVELS, type DirectionLevel, type GamemakerActRole, type GamemakerPromptInput, type GamemakerRole, type GamemakerRules, type GamemakerSpec, type HoldoutTiming, type PenaltyLadder } from "./gamemaker/spec.ts";
 export { gamemakerSystemPrompt, MAX_NOTE_LENGTH } from "./gamemaker/system-prompt.ts";
 export { fillTemplate, GAMEMAKER_PROMPT_OWNER, gamemakerTexts, type GamemakerTexts } from "./gamemaker/texts.ts";

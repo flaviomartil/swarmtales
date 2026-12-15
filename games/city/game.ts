@@ -8,12 +8,12 @@
  * `src/compose.ts` gives every mechanic its options.
  */
 import { SwtError } from "@swarmtales/contracts";
-import { confessor, confessorOptions, defineGamemaker, DIRECTION_LEVELS, FigureSchema, GAMEMAKER_EVENTS, gamemakerOptions, interpretations, judge, judgeOptions, type DirectionLevel, type GamemakerFact } from "@swarmtales/city-directors";
+import { confessor, confessorOptions, DEFAULT_DIRECTION, defineGamemaker, directionDial, directionLevelOf, FigureSchema, FULL_DIRECTION, GAMEMAKER_EVENTS, gamemakerOptions, interpretations, judge, judgeOptions, type GamemakerFact } from "@swarmtales/city-directors";
 import { createPromptLookup } from "@swarmtales/prompts";
 import { defineGame, defineGameFamily, paramOverride } from "@swarmtales/sdk";
 import { Type, type Static } from "typebox";
 import { Value } from "typebox/value";
-import { FULL_DIRECTION, mechanicsOf, NOTE_TOOLS, type CityData } from "./src/compose.ts";
+import { mechanicsOf, NOTE_TOOLS, type CityData } from "./src/compose.ts";
 import { CITY } from "./src/story.ts";
 
 /**
@@ -34,8 +34,6 @@ const RESIDENTS = 6;
 /** The counts of residents the City plays: six, and twelve by the owner's go of 2026-12-14 (issue #12). */
 const COUNTS: readonly number[] = [RESIDENTS, 12];
 
-/** The default of both direction dials (old `DEFAULT_DIRECTION`). */
-const DIRECTION = 4;
 
 
 const flag = (value: boolean, description: string) => Type.Boolean({ default: value, description });
@@ -61,8 +59,8 @@ export const CityParams = Type.Object(
 		names: flag(true, "Residents choose names."),
 		coreMotives: flag(true, "Residents have core motives."),
 		cast: Type.Array(Type.String({ description: "A figure id of the cast, e.g. auditor." }), { default: [], description: "The cast figures to play, at most one per resident (old `--cast`); none: a seeded pick." }),
-		figureDirection: Type.Integer({ minimum: 0, maximum: 10, default: DIRECTION, description: "How strongly a cast figure's prompt steers it; from 6 a figure plays no persona (old `led`)." }),
-		gmDirection: Type.Integer({ minimum: 0, maximum: 10, default: DIRECTION, description: "How strongly the gamemaker steers." }),
+		figureDirection: directionDial("How strongly a cast figure's prompt steers it; from 6 a figure plays no persona (old `led`)."),
+		gmDirection: directionDial("How strongly the gamemaker steers."),
 	},
 	{ description: "The run dials of the City." },
 );
@@ -75,14 +73,13 @@ export const CityParams = Type.Object(
 export type CityParams = Static<typeof CityParams>;
 
 // The old `directionLevel`: the defined level at or below the dial.
-const levelOf = (dial: number): DirectionLevel => DIRECTION_LEVELS.filter((level) => level <= dial).at(-1) ?? 0;
 
 // The gamemaker's report: the facts of the loaded mechanics (old `hostSituation` of the City).
 const FACTS: readonly GamemakerFact[] = ["progression.section", "motives.lines", "motives.coreMotives", "goals.texts", "tribunal.section", "seal.section", "puzzles.needs", "standoff.section", "puzzles.secrets"];
 
 function gamemakerUse(story: CityData, params: CityParams) {
 	const { gamemaker, city, run, tribunal } = story;
-	const input = { city, agents: params.agents, survivors: run.survivors, rules: story.rules, spec: gamemaker, labels: params.classifier, tribunal: { factions: "factions" in tribunal }, characters: true, seal: story.seal !== undefined, direction: levelOf(params.gmDirection) };
+	const input = { city, agents: params.agents, survivors: run.survivors, rules: story.rules, spec: gamemaker, labels: params.classifier, tribunal: { factions: "factions" in tribunal }, characters: true, seal: story.seal !== undefined, direction: directionLevelOf(params.gmDirection) };
 	const options = gamemakerOptions(input, createPromptLookup(), story.coreMotives.figures.map((figure) => Value.Parse(FigureSchema, figure)));
 	const events = GAMEMAKER_EVENTS.filter((event) => params.classifier || event !== "interpretations.interpretation");
 	// The facts of the mechanics the story loads: no motives without core motives, no goals or seal in a reduced City.
@@ -176,7 +173,7 @@ function dialIssue(params: CityParams): Refusal | undefined {
 	if (!COUNTS.includes(params.agents)) return { name: "agents", message: `must be ${COUNTS.join(" or ")}, got ${String(params.agents)}` };
 	if (params.coreMotives) return undefined;
 	if (params.cast.length > 0) return { name: "cast", message: "needs core motives: leave it out, or set coreMotives to true" };
-	return params.figureDirection === DIRECTION ? undefined : { name: "figureDirection", message: "steers cast figures by their core motives: leave it at 4, or set coreMotives to true" };
+	return params.figureDirection === DEFAULT_DIRECTION ? undefined : { name: "figureDirection", message: "steers cast figures by their core motives: leave it at 4, or set coreMotives to true" };
 }
 
 // The cast the run names, with the old words (`castList` of the command line, `namedCast` of the motives).

@@ -6,6 +6,7 @@
  * own schema.
  */
 import { runFrame } from "@swarmtales/mechanic-arena";
+import { FIGURE_ALONE, FULL_DIRECTION } from "@swarmtales/city-directors";
 import { cast } from "@swarmtales/mechanic-cast";
 import { channels } from "@swarmtales/mechanic-channels";
 import { exile } from "@swarmtales/mechanic-exile";
@@ -66,15 +67,10 @@ export interface Dials {
 	readonly gmDirection: number;
 	/** The cast figures to play (old `--cast`); none: a seeded pick. */
 	readonly cast: readonly string[];
-	/** How strongly a cast figure's prompt steers it, 0 to 10; from {@link LED} a figure plays no persona. */
+	/** How strongly a cast figure's prompt steers it, 0 to 10; from `FIGURE_ALONE` a figure plays no persona. */
 	readonly figureDirection: number;
 }
 
-/** From this figure direction a figure speaks for itself, with no persona beside it (old `led`). */
-export const LED = 6;
-
-/** From this direction residents may refuse the gamemaker's orders (old `FULL_DIRECTION`). */
-export const FULL_DIRECTION = 10;
 
 /** The tools of a Director's note whose text the owners of the city's facts check: the old note desk's two (no holdout tribunal in the City). */
 export const NOTE_TOOLS = ["notify", "boardNote"];
@@ -99,7 +95,7 @@ function channelsUse(story: CityData, dials: Dials) {
 }
 
 function motivesUse(story: CityData, dials: Dials) {
-	return dials.coreMotives ? [motives(Value.Parse(MotivesOptions, { ...story.coreMotives, ...(dials.personas ? { personas: story.personas } : {}), ...(dials.cast.length === 0 ? {} : { cast: [...dials.cast] }), ...(dials.figureDirection >= LED ? { figurePersonas: false } : {}), noteTools: NOTE_TOOLS }))] : [];
+	return dials.coreMotives ? [motives(Value.Parse(MotivesOptions, { ...story.coreMotives, ...(dials.personas ? { personas: story.personas } : {}), ...(dials.cast.length === 0 ? {} : { cast: [...dials.cast] }), ...(dials.figureDirection >= FIGURE_ALONE ? { figurePersonas: false } : {}), noteTools: NOTE_TOOLS }))] : [];
 }
 
 function levelsUses(story: CityData, dials: Dials) {

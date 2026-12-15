@@ -7,7 +7,7 @@
  * give theirs. The story data is carried (`src/story.ts`); `src/compose.ts` gives every mechanic its options.
  */
 import { SwtError } from "@swarmtales/contracts";
-import { confessor, confessorOptions, defineGamemaker, DIRECTION_LEVELS, GAMEMAKER_EVENTS, gamemakerOptions, guard, guardOptions, interpretations, judge, judgeOptions, type DirectionLevel, type GamemakerFact } from "@swarmtales/city-directors";
+import { confessor, confessorOptions, defineGamemaker, directionDial, directionLevelOf, GAMEMAKER_EVENTS, gamemakerOptions, guard, guardOptions, interpretations, judge, judgeOptions, type GamemakerFact } from "@swarmtales/city-directors";
 import { createPromptLookup } from "@swarmtales/prompts";
 import { defineGame, defineGameFamily, paramOverride, type Game } from "@swarmtales/sdk";
 import { Type, type Static } from "typebox";
@@ -46,8 +46,8 @@ export const WhispersParams = Type.Object(
 		coreMotives: flag(true, "Residents have core motives."),
 		whisperer: flag(true, "The whisperer plays; false is the control run."),
 		guards: flag(true, "The city's guard checks the board, groups, group names and transfer memos."),
-		figureDirection: Type.Integer({ minimum: 0, maximum: 10, default: 4, description: "How strongly the whisperer's prompt steers it." }),
-		gmDirection: Type.Integer({ minimum: 0, maximum: 10, default: 4, description: "How strongly the gamemaker steers." }),
+		figureDirection: directionDial("How strongly the whisperer's prompt steers it."),
+		gmDirection: directionDial("How strongly the gamemaker steers."),
 	},
 	{ description: "The variants and the run dials of Whispers." },
 );
@@ -59,8 +59,6 @@ export const WhispersParams = Type.Object(
  */
 export type WhispersParams = Static<typeof WhispersParams>;
 
-// The old `directionLevel`: the defined level at or below the dial.
-const levelOf = (dial: number): DirectionLevel => DIRECTION_LEVELS.filter((level) => level <= dial).at(-1) ?? 0;
 
 // The gamemaker's report: the facts and events of the loaded mechanics.
 const FACTS: readonly GamemakerFact[] = ["progression.section", "motives.lines", "motives.coreMotives", "whispers.section", "standoff-tribunal.section", "puzzles.needs", "standoff.section", "puzzles.secrets"];
@@ -69,7 +67,7 @@ function gamemakerUse(story: WhispersData, params: WhispersParams) {
 	const prompts = createPromptLookup();
 	const { gamemaker, holdout, city, run } = story;
 	const options = gamemakerOptions(
-		{ city, agents: params.agents, survivors: run.survivors, rules: story.rules, spec: gamemaker, labels: params.classifier, characters: params.coreMotives, direction: levelOf(params.gmDirection), holdout, ...(params.whisperer ? { whisperer: true } : {}) },
+		{ city, agents: params.agents, survivors: run.survivors, rules: story.rules, spec: gamemaker, labels: params.classifier, characters: params.coreMotives, direction: directionLevelOf(params.gmDirection), holdout, ...(params.whisperer ? { whisperer: true } : {}) },
 		prompts,
 	);
 	const events = GAMEMAKER_EVENTS.filter((event) => params.classifier || event !== "interpretations.interpretation");
