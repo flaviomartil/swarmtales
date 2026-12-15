@@ -15,6 +15,7 @@ The run plays from a clean clone (`git status --porcelain` prints nothing except
 | # | Run | Command | Cap | Expected |
 |---|---|---|---:|---:|
 | 1 | City, both acts, twelve residents, seed 13, the court of issue #9 in Act I | `swt run games/city/game.ts --seed 13 --set agents=12 $H --thinking medium $GM --snapshot-at 12,24 --budget 4.00 $L --purpose exploratory --out $RUNS/city/twelve` | 4.00 | 1.50 to 3.00 |
+| 2 | As row 1 at the head of issue #13 (the court at the lowest door, P506): its live check, the owner's go of 2026-12-15 | as 1 with `--budget 2.00` | 2.00 | 1.10 |
 
 Expected cost: the six-resident run of seed 13 cost 0.60 USD over 54 ticks; twelve residents double the requests,
 and each context grows with the traffic of twelve. If Act I freezes (P505) the court of issue #9 is meant to break
