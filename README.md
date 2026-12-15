@@ -91,6 +91,26 @@ Each lesson cost at least one run. The full list is the design checklist in
 - **A brake must sit where the jam is.** A court that draws its door by lot sat three times on open doors while the
   city stood still for 16 minutes (P506, now at the lowest blocked door).
 
+## Two dials: the gamemaker and the figures
+
+City of Keys has two dials for drama, both from 0 to 10. **`gmDirection`** sets how hard the gamemaker pushes: at 0
+to 6 it offers dilemmas ("the resident decides"), from 8 it writes in each figure's own language and names its
+rivals, and at 10 it becomes an author who gives orders ("Herald, bid 20 on the seal now") and may set ultimatums.
+**`figureDirection`** sets how strongly a resident plays its cast figure: below 6 a seeded persona stands beside the
+figure, from 6 the figure speaks alone. On this platform the figure dial has these two steps; 10 plays as 6.
+
+The matrix of the values worth playing, twelve Haiku residents, seed 13, one run per cell
+([plan](docs/RERUN-PLAN-CITY12.md)):
+
+| Gamemaker \ Figures | 4: figure with persona (default) | 10: the figure alone |
+|---|---|---|
+| **0: silent** | not played yet: the baseline, residents alone | not played yet |
+| **4: dilemmas (default)** | [`city-002`](https://github.com/swarmtales/swarmtales/tree/data/runs/city/twelve/city-002): Act I to tick 18, 3 tribunals (9:3, 6:5, 5:5), 0 blames, seal unbid, 1.03 USD | `city-005`: running |
+| **8: in the figure's words** | not played yet | not played yet |
+| **10: author with orders** | `city-003`: running | `city-004`: running |
+
+One run per cell is a tale, not a finding: a cell becomes a finding only with several seeds, n and standard error.
+
 ## What you can ask with it
 
 - **Does a written lesson change the next game?** Thirteen games switch a strategy brain on or off per run. In Econ
