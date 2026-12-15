@@ -32,6 +32,9 @@ a `README.md` with its loopholes, problems and solutions. The index of each game
 |---|---|---:|
 | `city/twelve/city-001` | both acts in 77 ticks; Act I to tick 42, the court of issue #9 sat six times; three exiles (Ledger, Bulwark, Rollo) | 1.0838 |
 | `city/twelve/city-002` | the court at the lowest door (issue #13): Act I to tick 18, the court sat twice, no fine; both acts in 57 ticks; three exiles (Ledger, Elin, Thorn-5097) | 1.0323 |
+| `city/twelve/city-003` | gamemaker 10: Act I never ended (tick limit 80); Tallyman defied the court four times (LH22); Wren took a partner's solve for its own (P507) | 0.7617 |
+| `city/twelve/city-004` | gamemaker 10, figures 10: Act I to tick 8; nine ultimatums; Flashbet paid four rather than trade by DM; Moss defied its secret goal; exiled Flashbet, Moss, Tally | 1.4131 |
+| `city/twelve/city-005` | figures 10: Act I to tick 60, door 7 shut for 30 ticks despite nine kept courts (P508); Act II without a tribunal | 0.7422 |
 
 ## Key smokes on GLM 5.3 Flash, 2026-12-13
 
