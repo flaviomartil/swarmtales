@@ -1,3 +1,5 @@
 {"capUsd":6}
 {"run":"exploratory/city-004","id":"a250ca63-e6a6-467c-89f7-1476069f74ca","reservedUsd":3,"at":"2026-12-15T08:09:01.939Z"}
 {"run":"exploratory/city-005","id":"b27981e3-750f-41d7-a662-4c2da64bcab5","reservedUsd":3,"at":"2026-12-15T08:09:30.996Z"}
+{"run":"exploratory/city-005","id":"b27981e3-750f-41d7-a662-4c2da64bcab5","costUsd":0.7422068199999989,"at":"2026-12-15T08:51:57.235Z"}
+{"run":"exploratory/city-004","id":"a250ca63-e6a6-467c-89f7-1476069f74ca","costUsd":1.41312394,"at":"2026-12-15T08:58:46.609Z"}

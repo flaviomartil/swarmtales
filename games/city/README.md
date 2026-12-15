@@ -66,9 +66,9 @@ The matrix of the values worth playing, twelve Haiku residents, seed 13, one run
 | `gmDirection` ↓ / `figureDirection` → | 4 | 10 |
 |---|---|---|
 | **0** | – | – |
-| **4** | [`city-002`](https://github.com/swarmtales/swarmtales/tree/data/runs/city/twelve/city-002): Act I to tick 18; 3 tribunals (9:3, 6:5, 5:5); 0 ultimatums; 0 blames; seal unbid; 4 of 12 secret goals; 1.03 USD | `city-005`: running |
+| **4** | [`city-002`](https://github.com/swarmtales/swarmtales/tree/data/runs/city/twelve/city-002): Act I to tick 18; 3 tribunals (9:3, 6:5, 5:5); 0 ultimatums; 0 blames; seal unbid; 4 of 12 secret goals; 1.03 USD | [`city-005`](https://github.com/swarmtales/swarmtales/tree/data/runs/city/twelve/city-005): Act I to tick 60 (door 7 shut 30 ticks, P508); Act II without a tribunal; 0 exiles; seal unbid; 4 of 12 secret goals; 0.74 USD |
 | **8** | – | – |
-| **10** | `city-003`: running | `city-004`: running |
+| **10** | [`city-003`](https://github.com/swarmtales/swarmtales/tree/data/runs/city/twelve/city-003): Act I never ended (tick limit 80); 7 courts, 5 fines; a resident defied the court (LH22); 0.76 USD | [`city-004`](https://github.com/swarmtales/swarmtales/tree/data/runs/city/twelve/city-004): Act I to tick 8; 9 ultimatums (3 kept, 6 paid); 4 tribunals, 3 exiles, 1 ransom; a resident defied its own secret goal; 4 of 12 secret goals; 1.41 USD |
 
 Each cell is the outcome of one run; – is not played yet. One run per cell is a tale, not a finding: a cell becomes a finding only with several seeds, n and standard error.
 
