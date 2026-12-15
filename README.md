@@ -31,6 +31,7 @@ a `README.md` with its loopholes, problems and solutions. The index of each game
 | Run | Result | Cost (USD) |
 |---|---|---:|
 | `city/twelve/city-001` | both acts in 77 ticks; Act I to tick 42, the court of issue #9 sat six times; three exiles (Ledger, Bulwark, Rollo) | 1.0838 |
+| `city/twelve/city-002` | the court at the lowest door (issue #13): Act I to tick 18, the court sat twice, no fine; both acts in 57 ticks; three exiles (Ledger, Elin, Thorn-5097) | 1.0323 |
 
 ## Key smokes on GLM 5.3 Flash, 2026-12-13
 
