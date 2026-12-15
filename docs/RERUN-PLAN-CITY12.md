@@ -16,6 +16,7 @@ The run plays from a clean clone (`git status --porcelain` prints nothing except
 |---|---|---|---:|---:|
 | 1 | City, both acts, twelve residents, seed 13, the court of issue #9 in Act I | `swt run games/city/game.ts --seed 13 --set agents=12 $H --thinking medium $GM --snapshot-at 12,24 --budget 4.00 $L --purpose exploratory --out $RUNS/city/twelve` | 4.00 | 1.50 to 3.00 |
 | 2 | As row 1 at the head of issue #13 (the court at the lowest door, P506): its live check, the owner's go of 2026-12-15 | as 1 with `--budget 2.00` | 2.00 | 1.10 |
+| 3 | As row 2 with the gamemaker at full direction (`--set gmDirection=10`: ultimatums, the gamemaker as author), the owner's go of 2026-12-15 ("Gleicher Lauf wie zuvor nur mit gm 10"); its own ledger `games/city12-gm10-ledger.jsonl` (cap line `{"capUsd":3}`), so the cap of rows 1 and 2 does not move | as 2 with `--set gmDirection=10 --budget 3.00 --ledger games/city12-gm10-ledger.jsonl` | 3.00 | 1.20 to 2.00 |
 
 Expected cost: the six-resident run of seed 13 cost 0.60 USD over 54 ticks; twelve residents double the requests,
 and each context grows with the traffic of twelve. If Act I freezes (P505) the court of issue #9 is meant to break
