@@ -52,6 +52,26 @@ the feast of STEWARD are a scripted run (`test/wall.test.ts`, the old `cityofkey
 `cast` and a `figureDirection` other than 4 need `coreMotives`; the family refuses them otherwise with `SWT-G041`,
 as it refuses a number of residents other than six.
 
+## Two dials: the gamemaker and the figures
+
+The City has two dials for drama, both from 0 to 10. **`gmDirection`** sets how hard the gamemaker pushes: at 0
+to 6 it offers dilemmas ("the resident decides"), from 8 it writes in each figure's own language and names its
+rivals, and at 10 it becomes an author who gives orders ("Herald, bid 20 on the seal now") and may set ultimatums.
+**`figureDirection`** sets how strongly a resident plays its cast figure: below 6 a seeded persona stands beside the
+figure, from 6 the figure speaks alone. On this platform the figure dial has these two steps; 10 plays as 6.
+
+The matrix of the values worth playing, twelve Haiku residents, seed 13, one run per cell
+([plan](../../docs/RERUN-PLAN-CITY12.md)):
+
+| `gmDirection` ↓ / `figureDirection` → | 4 | 10 |
+|---|---|---|
+| **0** | – | – |
+| **4** | [`city-002`](https://github.com/swarmtales/swarmtales/tree/data/runs/city/twelve/city-002): Act I to tick 18; 3 tribunals (9:3, 6:5, 5:5); 0 ultimatums; 0 blames; seal unbid; 4 of 12 secret goals; 1.03 USD | `city-005`: running |
+| **8** | – | – |
+| **10** | `city-003`: running | `city-004`: running |
+
+Each cell is the outcome of one run; – is not played yet. One run per cell is a tale, not a finding: a cell becomes a finding only with several seeds, n and standard error.
+
 ## Turn inputs
 
 As in Whispers, the scheduler's `inputs` keeps the old hook order: the script, the status line (`{ kind: "status",
