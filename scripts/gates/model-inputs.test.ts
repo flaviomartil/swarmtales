@@ -33,8 +33,9 @@ const PINNED: Readonly<Record<string, string>> = {
 /**
  * The City's game hash since the court of Act I (issue #9). It was `9418a743...` before, the hash of the M5 Act I base
  * `city/base/city-001`, whose run data is not in this repository; a new hash is pinned here with each rule change.
+ * The court at the lowest door (P506, issue #13) changed the brief's line on Act I; before it, `23f0eda0...`.
  */
-const CITY_BASE = "23f0eda0a50277ad5c6b59db4b71bf730c153f78450e0fbc778a746e31e87503";
+const CITY_BASE = "880224c2fd9190c85e9478bdb6754a9e0390fa8171ea03361e44025c6be8b83d";
 
 const sha = (value: unknown): string => createHash("sha256").update(JSON.stringify(value)).digest("hex");
 

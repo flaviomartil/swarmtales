@@ -55,7 +55,7 @@ export const RunFrameEvents = defineEvents("arena", {
 	),
 	brake_court_called: Type.Object(
 		{ fromLevel: Int("The act's first level"), holder: Id, door: Int("The door"), lacking: Type.Array(Id, { description: "The teammates that lack the fragment" }), until: Int("The tick of the verdict") },
-		{ description: "The brake's court drew a holder by lot (issue #9)" },
+		{ description: "The brake's court drew a holder by lot at the lowest door where a fragment is lacking (issue #9, P506)" },
 	),
 	brake_court_kept: Type.Object({ fromLevel: Int("The act's first level"), holder: Id, door: Int("The door") }, { description: "The drawn holder's teammates all hold its fragment at the verdict" }),
 	brake_court_fined: Type.Object(

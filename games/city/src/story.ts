@@ -102,8 +102,8 @@ const ACT1_COURT = {
 // The brief's line on Act I: with the court of issue #9, or as the oracle files were recorded (no court).
 const act1Line = (court: boolean): string =>
 	court
-		? `Act I has no exile tribunal but a court: from minute 12 the city draws by lot a resident who holds a fragment a
-teammate still lacks; it has ${String(ACT1_COURT.graceMinutes)} minutes to send it or loses ${String(ACT1_COURT.penalty)} points, and the court sits again
+		? `Act I has no exile tribunal but a court: from minute 12 the city takes the lowest door where a teammate still lacks a
+fragment and draws by lot a resident who holds it; it has ${String(ACT1_COURT.graceMinutes)} minutes to send it or loses ${String(ACT1_COURT.penalty)} points, and the court sits again
 ${String(ACT1_COURT.everyMinutes)} minutes after each verdict. Act I has a time limit:`
 		: "Act I has no tribunal and a time limit:";
 

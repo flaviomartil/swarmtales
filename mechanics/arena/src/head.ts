@@ -19,7 +19,7 @@ const Id = Type.String({ description: "A resident id" });
 const template = (description: string) => Type.String({ description });
 
 /**
- * The court of an act's brake (issue #9): who holds a fragment a teammate lacks is drawn by lot and must send it.
+ * The court of an act's brake (issue #9): who holds a fragment a teammate lacks at the lowest such door is drawn by lot and must send it.
  *
  * @public
  */

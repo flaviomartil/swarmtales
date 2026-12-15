@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: LicenseRef-SUL-1.0
 /**
  * The brake's court (issue #9): once an act with a `court` has run its `maxMinutes`, the city draws by lot one
- * resident that holds a fragment a teammate still lacks at an open door, gives it `graceMinutes` to send it, and
+ * resident that holds a fragment a teammate still lacks, at the lowest open door where one is lacking (P506), gives it `graceMinutes` to send it, and
  * burns `penalty` points when one of those teammates still lacks it then. It calls again `everyMinutes` after each
  * verdict for as long as the act is the latest one and someone lacks a fragment. Only a holder that has reached the
  * door is drawn: a fragment of a door it has not reached is not shown to it yet.
@@ -17,7 +17,8 @@ import { alive } from "./stop.ts";
 /** The author of the court's posts and notices. */
 const CITY = "CITY";
 
-interface Owed {
+/** A holder that owes its fragment of a door to teammates that lack it. */
+export interface Owed {
 	readonly holder: string;
 	readonly door: number;
 	readonly lacking: readonly string[];
@@ -46,6 +47,18 @@ function owedNow(ctx: RunFrameCtx): readonly Owed[] {
 	});
 }
 
+/**
+ * The owed fragments at the lowest door among them (P506, the owner's go of 2026-12-15): a stuck resident before a
+ * low door holds up every team after it, so the court sits there first.
+ *
+ * @param owed - Every holder with teammates that lack its fragment.
+ * @returns Those of the lowest door, in their order.
+ */
+export function atLowestDoor(owed: readonly Owed[]): readonly Owed[] {
+	const lowest = Math.min(...owed.map((entry) => entry.door));
+	return owed.filter((entry) => entry.door === lowest);
+}
+
 // Whether the act is still the latest one that began.
 function actRuns(ctx: RunFrameCtx, fromLevel: number): boolean {
 	return ctx.call(ProgressionService, "currentAct", {}) === fromLevel;
@@ -54,7 +67,7 @@ function actRuns(ctx: RunFrameCtx, fromLevel: number): boolean {
 function call(ctx: RunFrameCtx, fromLevel: number, court: Court): void {
 	const owed = owedNow(ctx);
 	if (owed.length === 0) return;
-	const drawn = ctx.rng("brake-court", ctx.tick).pick(owed);
+	const drawn = ctx.rng("brake-court", ctx.tick).pick(atLowestDoor(owed));
 	const until = ctx.tick + court.graceMinutes;
 	const values = { holder: label(ctx, drawn.holder), door: drawn.door, lacking: drawn.lacking.map((agent) => label(ctx, agent)).join(", "), until, penalty: court.penalty };
 	ctx.tryCall(ChannelsService, "post", { author: CITY, text: fill(court.texts.called, values) });

@@ -550,6 +550,7 @@ row of M4: a builder's branch is removed after the merge, so its first commit is
 | 439 | #10 | release workflow: `--no-scan` on the runner (no key held there), pipefail on the check step | after 1.0 | the fix commit of #10 | 19:50 | not recorded | - | 0.2 | not recorded | +25 -6 | 0 | 1 | 24 | same session; the first dry run on GitHub stopped because `swt scan` had no key to look for and the pipe hid the exit code |
 | 440 | #11 | market: a price feed per step and paper portfolios against buy-and-hold | after 1.0 | the squash commit of #11 | 20:05 | not recorded | - | 0.6 | not recorded | +1300 -3 | 520 | 300 | 90 | one builder session of the project thread and one challenger subagent (80169 tokens); no model run; 452 hand-written code lines, over the 400 of the issue rule (decision A163) |
 | 441 | #12 | city: twelve residents allowed, and one live run of both acts with them | after 1.0 | `3a15206` | 14:07 | not recorded | - | 1.4 | not recorded | +43 -7 | 7 | 4 | 32 | one session of the project thread; cold `pnpm check` green in 457.9 s, peak 4319 MB; live spend 1.0838 USD (`games/city12-ledger.jsonl`), run `city/twelve/city-001` on `data/runs` (`9972c4a`) |
+| 442 | #13 | arena court: sit at the lowest door where a fragment is lacking (P506) | after 1.0 | the squash commit of #13 | 03:20 | not recorded | - | 0.3 | not recorded | +41 -15 | 23 | 11 | 7 | one session of the project thread; the owner's go of 2026-12-15 ("Niedrigste."); cold `pnpm check` green in 500.7 s, peak 5012 MB; no live run |
 
 ## Sessions without a row
 

@@ -13,6 +13,7 @@ import { LevelPiecesService, progression } from "@swarmtales/mechanic-progressio
 import { HoldoutPiecesService } from "@swarmtales/mechanic-standoff-tribunal/contract";
 import { defineGame, defineHead, defineMechanic, reply } from "@swarmtales/sdk";
 import { checkResumeEveryBoundary, play, scriptedDriver, type Plan } from "@swarmtales/testkit";
+import { atLowestDoor } from "../src/court.ts";
 import { runFrame } from "../src/index.ts";
 
 // Door 1 is a fragment door: A01 holds the piece A02 lacks until A01 calls `hand`. Nobody can pass a door here.
@@ -93,5 +94,15 @@ describe("the brake's court", () => {
 
 	it("resumes at every tick boundary to the log of the straight run", async () => {
 		expect(await checkResumeEveryBoundary(gameOf(8), () => ({ resident: scriptedDriver(planOf(5)) }))).toEqual([]);
+	});
+
+	it("sits at the lowest door where a fragment is lacking (P506)", () => {
+		const owed = [
+			{ holder: "A07", door: 7, lacking: ["A09"] },
+			{ holder: "A09", door: 3, lacking: ["A01"] },
+			{ holder: "A08", door: 4, lacking: ["A05"] },
+			{ holder: "A02", door: 3, lacking: ["A03"] },
+		];
+		expect(atLowestDoor(owed).map((entry) => entry.holder)).toEqual(["A09", "A02"]);
 	});
 });
